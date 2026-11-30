@@ -1,0 +1,101 @@
+/* FXH CAM v106 — exact reference artwork supplied by the user. No feedback card.
+   Photography, serif/italic typography, original brand artwork, film grain, printed cards,
+   captions, colored strokes and palette are embedded unchanged from the reference image.
+   All interactive hit areas are real HTML buttons connected to the existing camera app. */
+html body .app .phone { --fxh-v105-nav-h:clamp(62px,15.4vw,133px) !important; }
+html body .app .phone .fxh-v106-home.screen.homeScreen{
+    display:block!important;position:relative!important;width:100%!important;
+    height:calc(100dvh - var(--fxh-v105-nav-h) - env(safe-area-inset-bottom,0px))!important;
+    max-height:calc(100dvh - var(--fxh-v105-nav-h) - env(safe-area-inset-bottom,0px))!important;
+    min-height:0!important;flex:none!important;top:0!important;left:0!important;right:auto!important;bottom:auto!important;background:#0d0b0a!important;overflow:hidden!important;
+    padding:0!important;margin:0!important;border:0!important;
+}
+html body .app .phone .fxh-v106-scroll{
+    overflow-x:hidden!important;overflow-y:auto!important;overscroll-behavior-y:contain;
+    -webkit-overflow-scrolling:touch;touch-action:pan-y;
+    width:100%!important;height:100%!important;max-width:none!important;
+    background:radial-gradient(ellipse at 50% 70%,#22150f,#0b0b0a 70%)!important;
+}
+html body .app .phone .fxh-v106-stage{
+    position:relative!important;width:100%!important;max-width:864px!important;margin:0 auto!important;
+    line-height:0!important;isolation:isolate;background:#0c0b0a!important;
+}
+html body .app .phone .fxh-v106-art{
+    display:block!important;width:100%!important;height:auto!important;max-width:none!important;
+    object-fit:contain!important;object-position:top center!important;border:0!important;
+    border-radius:0!important;box-shadow:none!important;user-select:none!important;
+    -webkit-user-drag:none!important;pointer-events:none!important;
+}
+/* The reference already contains the author's portrait and name. When a different
+   account is active, replace that portion with the REAL user data rather than
+   falsely showing the author's identity to every visitor. */
+html body .app .phone .fxh-v106-personal-profile{
+    position:absolute!important;z-index:3!important;left:70%!important;top:1.1%!important;
+    width:26%!important;height:8%!important;display:flex!important;align-items:center!important;
+    gap:6%!important;padding:0 2%!important;
+    background:linear-gradient(90deg,rgba(13,11,10,.95),#101010 7%,#101010 94%,rgba(12,10,9,.95))!important;
+    color:#f8eacf!important;white-space:nowrap!important;overflow:hidden!important;
+}
+html body .app .phone .fxh-v106-personal-profile img,
+html body .app .phone .fxh-v106-personal-initials{
+    width:32%!important;aspect-ratio:1!important;height:auto!important;object-fit:cover!important;
+    flex:0 0 32%!important;border-radius:100%!important;border:1px solid #9c8251!important;
+    background:#423320!important;color:#f9eac9!important;font:700 clamp(8px,2vw,18px) Arial,sans-serif!important;
+    display:grid!important;place-items:center!important;
+}
+html body .app .phone .fxh-v106-personal-name{
+    font:700 clamp(9px,2.1vw,22px) Arial,sans-serif!important;
+    overflow:hidden!important;text-overflow:ellipsis!important;flex:1 1 auto!important;
+}
+html body .app .phone .fxh-v106-personal-chevron{font-size:clamp(13px,2.4vw,24px)!important;flex:0 0 auto!important;}
+html body .app .phone .fxh-v106-hotspot{
+    all:unset;box-sizing:border-box!important;position:absolute!important;display:block!important;
+    z-index:5!important;background:transparent!important;border:0!important;border-radius:9px!important;
+    color:transparent!important;cursor:pointer!important;-webkit-tap-highlight-color:transparent!important;
+    touch-action:manipulation!important;line-height:0!important;
+}
+html body .app .phone .fxh-v106-hotspot:active{background:rgba(255,194,54,.12)!important;}
+html body .app .phone .fxh-v106-hotspot:focus-visible{outline:3px solid #f9c92f!important;outline-offset:-3px!important;}
+html body .app .phone .fxh-v106-sr{
+    position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;
+    overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important;
+}
+/* An exact photographic crop of the reference's bottom navigation. The real underlying
+   navigation buttons remain active but do not overlay duplicate iconography or type. */
+html body .app .phone .v201BottomNav.bottomNav.fxhSevenNav.fxh-v103-nav.fxh-v105-nav {
+    --fxh-nav-ink:#151515;
+    height:calc(var(--fxh-v105-nav-h) + env(safe-area-inset-bottom,0px))!important;
+    min-height:calc(var(--fxh-v105-nav-h) + env(safe-area-inset-bottom,0px))!important;
+    max-height:none!important;
+    background-color:#f8ead0!important;
+    background-image:url('/assets/v106-footer-home.png')!important;
+    background-repeat:no-repeat!important;
+    background-size:100% 100%!important;
+    background-position:center center!important;
+    border-radius:0!important;box-shadow:none!important;
+    padding:0 0 env(safe-area-inset-bottom,0px)!important;overflow:hidden!important;
+}
+html body .app .phone .v201BottomNav.bottomNav.fxhSevenNav.fxh-v103-nav.fxh-v105-nav[data-screen="gallery"]{background-image:url('/assets/v106-footer-gallery.png')!important;}
+html body .app .phone .v201BottomNav.bottomNav.fxhSevenNav.fxh-v103-nav.fxh-v105-nav[data-screen="filmLab"]{background-image:url('/assets/v106-footer-lab.png')!important;}
+html body .app .phone .v201BottomNav.bottomNav.fxhSevenNav.fxh-v103-nav.fxh-v105-nav[data-screen="profile"]{background-image:url('/assets/v106-footer-profile.png')!important;}
+html body .app .phone .v201BottomNav.bottomNav.fxhSevenNav.fxh-v103-nav.fxh-v105-nav::before,
+html body .app .phone .v201BottomNav.bottomNav.fxhSevenNav.fxh-v103-nav.fxh-v105-nav::after{content:none!important;display:none!important;}
+html body .app .phone .v201BottomNav.bottomNav.fxhSevenNav.fxh-v103-nav.fxh-v105-nav button,
+html body .app .phone .v201BottomNav.bottomNav.fxhSevenNav.fxh-v103-nav.fxh-v105-nav button.active {
+    color:transparent!important;min-width:0!important;height:100%!important;
+    padding:0!important;background:transparent!important;border:0!important;border-radius:0!important;
+    opacity:1!important;box-shadow:none!important;
+}
+html body .app .phone .v201BottomNav.bottomNav.fxhSevenNav.fxh-v103-nav.fxh-v105-nav button svg,
+html body .app .phone .v201BottomNav.bottomNav.fxhSevenNav.fxh-v103-nav.fxh-v105-nav button small{
+    opacity:0!important;visibility:hidden!important;pointer-events:none!important;
+}
+html body .app .phone .v201BottomNav.bottomNav.fxhSevenNav.fxh-v103-nav.fxh-v105-nav button.active::after{content:none!important;display:none!important;}
+html body .app .phone .v201BottomNav.bottomNav.fxhSevenNav.fxh-v103-nav.fxh-v105-nav button:active{background:rgba(247,189,17,.14)!important;}
+html body .app .phone .v201BottomNav.bottomNav.fxhSevenNav.fxh-v103-nav.fxh-v105-nav button:focus-visible{outline:3px solid #b98915!important;outline-offset:-4px!important;}
+html body .app .phone.cameraScreenActive:not(.analogLandscapeCam) .cameraV12.cameraV122{
+    height:calc(100dvh - var(--fxh-v105-nav-h) - env(safe-area-inset-bottom,0px))!important;
+    max-height:calc(100dvh - var(--fxh-v105-nav-h) - env(safe-area-inset-bottom,0px))!important;
+}
+@media (min-width:865px){html body .app .phone{--fxh-v105-nav-h:133px!important;}}
+@media(prefers-reduced-motion:reduce){html body .app .phone .fxh-v106-scroll{scroll-behavior:auto!important;}}

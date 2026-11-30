@@ -1,0 +1,32 @@
+/* FXH CAM v107: same photo/type assets, adaptive small-screen layout. */
+html body .app .phone .fxh-v107-home.screen.homeScreen{background:#1a120f!important}
+html body .app .phone .fxh-v107-home .fxh-v106-scroll{background:#1a110d url('/assets/v107-analog-texture.jpg') center top / cover repeat-y!important;scrollbar-width:thin;scrollbar-color:#b5813c transparent}
+html body .app .phone .fxh-v107-home .fxh-v107-stage{display:flex!important;flex-direction:column!important;position:relative!important;height:100%!important;min-height:max-content!important;max-width:864px!important;background:#1a120e url('/assets/v107-analog-texture.jpg') center top / 100% auto repeat-y!important}
+html body .app .phone .fxh-v107-hero,html body .app .phone .fxh-v107-cards{width:100%!important;position:relative!important;flex:0 0 auto!important}
+html body .app .phone .fxh-v107-hero .fxh-v106-art,html body .app .phone .fxh-v107-cards .fxh-v106-art{display:block!important;width:100%!important;height:auto!important}
+html body .app .phone .fxh-v107-spacer{flex-shrink:1!important;min-height:12px!important;width:100%!important;position:relative!important;background:transparent!important}
+html body .app .phone .fxh-v107-gap{flex-grow:1.5!important;flex-basis:0!important}
+html body .app .phone .fxh-v107-tail{flex-grow:.8!important;flex-basis:0!important;min-height:15px!important}
+/* HTML camera selector over photographic reference: INSTANT | 35MM | VHS */
+html body .app .phone .fxh-v107-selector{position:absolute!important;z-index:9!important;left:8.05%!important;top:87.2%!important;width:83.5%!important;height:10%!important;box-sizing:border-box!important;border-radius:999px!important;background:linear-gradient(#fff5e3,#f2dec0)!important;box-shadow:0 4px 9px #0005,0 1px 2px #0002!important;display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:0!important;padding:3px!important;overflow:hidden!important}
+html body .app .phone .fxh-v107-selector-option{all:unset!important;box-sizing:border-box!important;display:flex!important;align-items:center!important;justify-content:center!important;gap:clamp(4px,1.4vw,12px)!important;text-align:center!important;border:0!important;border-radius:999px!important;background:transparent!important;color:#181412!important;cursor:pointer!important;min-width:0!important;line-height:1!important;font-family:Anton,'Arial Narrow',Impact,sans-serif!important;font-weight:400!important;font-size:clamp(13px,3.55vw,29px)!important;letter-spacing:-.01em!important;-webkit-tap-highlight-color:transparent!important;touch-action:manipulation!important}
+html body .app .phone .fxh-v107-selector-option:not(.selected):not(:last-child){border-right:1px solid rgba(110,89,54,.22)!important;border-radius:0!important}
+html body .app .phone .fxh-v107-selector-option.selected{background:#101011!important;color:#f5b80c!important;box-shadow:inset 0 1px 2px #ffffff1b!important;border-radius:999px!important}
+html body .app .phone .fxh-v107-selector-option i{width:clamp(5px,1.45vw,12px)!important;height:clamp(5px,1.45vw,12px)!important;background:#d82f3a!important;border-radius:50%!important;flex:0 0 auto!important}
+html body .app .phone .fxh-v107-selector-option:active{filter:brightness(1.12)!important}
+html body .app .phone .fxh-v107-selector-option:focus-visible{outline:2px solid #d92e39!important;outline-offset:-2px!important}
+@media(max-width:375px){html body .app .phone .fxh-v107-selector{padding:2px!important}html body .app .phone .fxh-v107-gap,html body .app .phone .fxh-v107-tail{min-height:9px!important}}
+@media(max-height:650px){html body .app .phone .fxh-v107-gap,html body .app .phone .fxh-v107-tail{min-height:8px!important}}
+@media(max-width:340px){html body .app .phone .fxh-v107-selector-option{font-size:12px!important}html body .app .phone .fxh-v107-selector-option i{width:5px!important;height:5px!important}}
+/* Fully mask the profile text in the photograph when displaying an actual user. */
+html body .app .phone .fxh-v107-hero .fxh-v106-personal-profile{
+ top:0!important;left:70%!important;width:30%!important;height:15%!important;
+ background:linear-gradient(90deg,rgba(13,11,10,.96),#100f0d 12%,#100f0d 92%,rgba(9,9,8,.98))!important;
+ padding:0 5%!important;
+}
+/* One continuous analog surface, with no repeating gradient seams. */
+html body .app .phone .fxh-v107-home .fxh-v107-stage{
+ background-image:url('/assets/v107-analog-texture.jpg')!important;
+ background-size:100% 100%!important;
+ background-repeat:no-repeat!important;
+}
