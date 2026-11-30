@@ -1,4 +1,1 @@
-FXH CAM — Black Background Final
-Release: 15 November 2026
-Base: v102 with post-audit VHS, orientation, Home navigation and Lab 3×3 updates
-Edition cache: fxhcam-20261115-black-background-final-v1
+FXH CAM v108 — calibrated 12 film profiles, RGB tonal curves, selective LomoChrome, responsive v107 Home preserved — 21 November 2026

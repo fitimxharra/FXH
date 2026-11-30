@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="sq">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#181511">
+<title>FXH CAM — 12 Film Color Test (v108)</title>
+<style>
+:root{color-scheme:dark;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#12100f;color:#f2e7d9}*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at top,#322315,transparent 40%),#12100f;color:#f2e7d9;min-height:100vh}
+header{padding:18px max(16px,calc((100vw - 1180px)/2));border-bottom:1px solid #72592e66;background:#1d1815ef;position:sticky;top:0;z-index:5;backdrop-filter:blur(15px)}
+.top{display:flex;align-items:center;gap:12px;justify-content:space-between;flex-wrap:wrap}h1{margin:0;color:#ffc947;letter-spacing:.02em;font-size:clamp(20px,3vw,29px)}
+h1 span{color:#fff;font-weight:400}small{color:#c6b49b}main{max-width:1180px;margin:auto;padding:16px 14px 52px}
+.controls{display:flex;flex-wrap:wrap;gap:9px;align-items:center;padding:10px 0 18px}
+button,.upload{border:1px solid #e9ba60;background:#2f251d;border-radius:9px;padding:11px 13px;color:#ffdf9c;font:600 14px system-ui;cursor:pointer}
+button:focus-visible,.upload:focus-within{outline:2px solid #fff;outline-offset:3px}.upload{background:#efbd43;color:#241506;border-color:#efbd43}
+input[type=file]{display:none}.notice{font-size:13px;line-height:1.5;max-width:720px;color:#b9ae9f}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:13px}
+.card{border-radius:14px;overflow:hidden;background:linear-gradient(130deg,#28211c,#1b1918);border:1px solid #6c593c88;box-shadow:0 6px 22px #0008}
+.card canvas{width:100%;height:auto;display:block;aspect-ratio:3/2;object-fit:cover;background:#111}
+.cardtitle{padding:11px 13px 5px;font-size:16px;font-weight:800}.cardnotes{padding:0 13px 13px;color:#d8c7aa;font-size:12px;min-height:34px}
+.card:first-child{border-color:#f9cd58}.mini{color:#eac35d;font-size:12px;letter-spacing:.11em;font-weight:800}
+@media(max-width:520px){header{padding:14px 12px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.cardtitle{font-size:13px;padding:8px}.cardnotes{font-size:10px;min-height:42px;padding:0 8px 8px}.controls{gap:6px}button,.upload{font-size:12px;padding:10px}}
+</style>
+</head>
+<body>
+<header><div class="top"><div><div class="mini">FXH CAM · COLOR LAB</div><h1>Film Test <span>v108</span></h1><small>12 profile · e njëjta fotografi, të njëjtat kushte</small></div><div><small id="status">Test ilustrues me tabelë ngjyrash</small></div></div></header>
+<main>
+<div class="controls">
+<label class="upload">Ngarko fotografinë tënde<input id="photo" type="file" accept="image/*"></label>
+<button id="reset">Tabela e ngjyrave</button>
+<button id="export">Ruaj krahasimin PNG</button>
+</div>
+<p class="notice">Fotografia përpunohet vetëm në telefonin ose kompjuterin tënd — nuk dërgohet në server. Këto janë simulime digjitale; për kontrollin e ekspozimit dhe përputhjen me kamerën duhet provë shtesë me shkrepje reale. Edhe telefoni i njëjtë mund të ndryshojë ekspozimin nëse nuk bllokohet.</p>
+<div id="grid" class="grid"></div>
+</main>
+<script src="./assets/film-engine-v108.js"></script>
+<script>
+(()=>{
+const films=[
+ ['normal','Negative','Baza neutrale',0,0,0,4,0,0],
+ ['gold','Kodak Gold 200','I ngrohtë, grain i imët',6,12,6,6,2,5],
+ ['agfa','Agfa Vista 200','Hije të hapura, pa cyan cast',5,8,3,6,2,7],
+ ['fuji','Fuji 400H','Neutral, tonet e lëkurës të buta',1,4,-2,5,5,8],
+ ['cinestill','CineStill 800T','Hije të ftohta, halation në kamerë',8,6,-8,16,3,5],
+ ['trix','Kodak Tri-X 400','Bardhë e zi klasik',18,-100,0,22,2,4],
+ ['portra800','Kodak Portra 800','Hije dhe lëkurë natyrale',6,3,3,9,3,9],
+ ['velvia','Fuji Velvia 50','Ngjyra të forta, neutrale të pastra',18,34,0,3,0,0],
+ ['ektachrome','Kodak Ektachrome','Slide neutral me grain shumë të imët',7,14,0,3,0,2],
+ ['redscale','Lomography Redscale','E kuqe/e artë, varet nga ISO',6,12,32,10,5,5],
+ ['purple','LomoChrome Purple','Jeshile në vjollcë',5,15,0,8,3,3],
+ ['turquoise','LomoChrome Turquoise','Qielli kaltër në të artë',6,12,0,8,2,3]
+];
+const engine=window.FXHFilmV108,grid=document.getElementById('grid'),status=document.getElementById('status');
+if(!engine){status.textContent='Gabim: film-engine-v108.js mungon';return}
+let source=document.createElement('canvas');source.width=600;source.height=400;
+const renderSynthetic=()=>{
+ const c=source.getContext('2d');c.fillStyle='#eee8df';c.fillRect(0,0,600,400);
+ const grad=c.createLinearGradient(0,0,600,0);grad.addColorStop(0,'#020202');grad.addColorStop(.5,'#888888');grad.addColorStop(1,'#fefefe');c.fillStyle=grad;c.fillRect(0,0,600,76);
+ const colors=['#fcf2e1','#dad5ca','#8b8b89','#1b1b1b','#e74238','#f6a124','#f7d745','#45aa59','#00877c','#468edb','#313c9b','#a14fbe'];
+ colors.forEach((col,i)=>{const x=12+(i%6)*98,y=91+Math.floor(i/6)*98;c.fillStyle=col;c.fillRect(x,y,88,86)});
+ c.fillStyle='#b88060';c.fillRect(12,306,180,82);c.fillStyle='#f0d1b6';c.fillRect(202,306,180,82);c.fillStyle='#3a6975';c.fillRect(392,306,196,82);
+ c.font='bold 13px sans-serif';c.fillStyle='#212121';c.fillText('SKIN / WOOD',23,352);c.fillText('SKIN LIGHT',213,352);c.fillStyle='white';c.fillText('SKY / SHADOW',403,352);
+};
+let list=[];
+function redraw(){
+ grid.replaceChildren();list=[];
+ for(const [id,title,desc,contrast,saturation,warmth,grain,fade,shadowLift] of films){
+  const card=document.createElement('article');card.className='card';
+  const canvas=document.createElement('canvas');canvas.width=600;canvas.height=400;
+  const c=canvas.getContext('2d',{willReadFrequently:true});c.drawImage(source,0,0,600,400);
+  const cfg={contrast,saturation,warmth,grain,fade,shadowLift,filmISO:100};
+  const frame=c.getImageData(0,0,600,400);engine.processPixels(frame.data,600,400,id,cfg);c.putImageData(frame,0,0);
+  const name=document.createElement('div');name.className='cardtitle';name.textContent=title;
+  const notes=document.createElement('div');notes.className='cardnotes';notes.textContent=desc;
+  card.append(canvas,name,notes);grid.append(card);list.push({title,canvas});
+ }
+}
+function fitImage(img){
+ const c=source.getContext('2d'),r=Math.max(600/img.width,400/img.height),w=img.width*r,h=img.height*r;
+ c.fillStyle='#161515';c.fillRect(0,0,600,400);c.drawImage(img,(600-w)/2,(400-h)/2,w,h);
+}
+document.getElementById('photo').addEventListener('change',ev=>{
+ const f=ev.target.files?.[0];if(!f)return;
+ const url=URL.createObjectURL(f),img=new Image();img.onload=()=>{fitImage(img);URL.revokeObjectURL(url);status.textContent=f.name;redraw()};img.onerror=()=>{URL.revokeObjectURL(url);alert('Fotografia nuk mund të lexohet.')};img.src=url;
+});
+document.getElementById('reset').addEventListener('click',()=>{renderSynthetic();status.textContent='Test ilustrues me tabelë ngjyrash';redraw()});
+document.getElementById('export').addEventListener('click',()=>{
+ const d=document.createElement('canvas'),w=600,h=435,cols=3,rows=4;d.width=w*cols;d.height=h*rows;
+ const c=d.getContext('2d');c.fillStyle='#181512';c.fillRect(0,0,d.width,d.height);
+ list.forEach((x,i)=>{const left=(i%cols)*w,top=Math.floor(i/cols)*h;c.drawImage(x.canvas,left,top);c.fillStyle='#eee1c9';c.font='bold 27px sans-serif';c.fillText(x.title,left+16,top+427)});
+ const a=document.createElement('a');a.download='FXH-CAM-v108-12-films.png';a.href=d.toDataURL('image/png');a.click();
+});
+renderSynthetic();redraw();
+})();
+</script>
+</body>
+</html>
