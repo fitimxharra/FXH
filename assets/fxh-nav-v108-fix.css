@@ -330,3 +330,89 @@ html body .app .phone:has(.analog-landing) nav.v201BottomNav.bottomNav.fxhSevenN
     margin-top: 0 !important;
   }
 }
+
+
+/* FXH CAM v108 — FOUR-TAB FIX v3 — 1 Dec 2026
+   Previous revisions were losing to the legacy v102 six-column rule.
+   This selector matches the ACTUAL JSX markup and intentionally wins the cascade.
+   Keep all 4 active controls full width in Home/Gallery/Lab/Profile. */
+html body #root .app > main.phone.phone:not(.analogLandscapeCam) > nav.v201BottomNav.bottomNav.fxhSevenNav {
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  grid-template-rows: minmax(0,1fr) !important;
+  grid-auto-flow: row !important;
+  grid-auto-columns: minmax(0,1fr) !important;
+  justify-content: stretch !important;
+  justify-items: stretch !important;
+  align-content: stretch !important;
+  align-items: stretch !important;
+  column-gap: 0 !important;
+  gap: 0 !important;
+  box-sizing: border-box !important;
+  width: 100% !important;
+  max-width: none !important;
+  min-width: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+}
+html body #root .app > main.phone.phone:not(.analogLandscapeCam) > nav.v201BottomNav.bottomNav.fxhSevenNav > button {
+  grid-column: auto !important;
+  grid-row: auto !important;
+  justify-self: stretch !important;
+  align-self: stretch !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex: 1 1 auto !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  height: 100% !important;
+  margin: 0 !important;
+  padding: 5px 2px !important;
+  gap: 3px !important;
+  opacity: 1 !important;
+}
+html body #root .app > main.phone.phone:not(.analogLandscapeCam) > nav.v201BottomNav.bottomNav.fxhSevenNav > button svg {
+  display: block !important;
+  width: 23px !important;
+  height: 23px !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+html body #root .app > main.phone.phone:not(.analogLandscapeCam) > nav.v201BottomNav.bottomNav.fxhSevenNav > button small {
+  display: block !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  text-align: center !important;
+  font-size: clamp(9px, 2.5vw, 11px) !important;
+  line-height: 1.15 !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  white-space: nowrap !important;
+}
+html body #root .app > main.phone.phone:not(.analogLandscapeCam):has(.analog-landing) > nav.v201BottomNav.bottomNav.fxhSevenNav {
+  background: #0a0b0a !important;
+  background-image: none !important;
+  border-top: 1px solid rgba(255,201,77,.25) !important;
+}
+html body #root .app > main.phone.phone:not(.analogLandscapeCam):has(.analog-landing) > nav.v201BottomNav.bottomNav.fxhSevenNav > button:not(.active),
+html body #root .app > main.phone.phone:not(.analogLandscapeCam):has(.analog-landing) > nav.v201BottomNav.bottomNav.fxhSevenNav > button:not(.active) svg,
+html body #root .app > main.phone.phone:not(.analogLandscapeCam):has(.analog-landing) > nav.v201BottomNav.bottomNav.fxhSevenNav > button:not(.active) small {
+  color: #bbb8b0 !important;
+}
+html body #root .app > main.phone.phone:not(.analogLandscapeCam):has(.analog-landing) > nav.v201BottomNav.bottomNav.fxhSevenNav > button.active,
+html body #root .app > main.phone.phone:not(.analogLandscapeCam):has(.analog-landing) > nav.v201BottomNav.bottomNav.fxhSevenNav > button.active svg,
+html body #root .app > main.phone.phone:not(.analogLandscapeCam):has(.analog-landing) > nav.v201BottomNav.bottomNav.fxhSevenNav > button.active small {
+  color: #ffcb38 !important;
+}
+@media (max-width:350px) {
+ html body #root .app > main.phone.phone:not(.analogLandscapeCam) > nav.v201BottomNav.bottomNav.fxhSevenNav > button svg {width:21px!important;height:21px!important;}
+ html body #root .app > main.phone.phone:not(.analogLandscapeCam) > nav.v201BottomNav.bottomNav.fxhSevenNav > button small {font-size:9px!important;}
+}
