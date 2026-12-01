@@ -1,4 +1,4 @@
-/* FXH CAM v108 — 4-icon footer + thin colour lines only (v7)
+/* FXH CAM v108 — 4-icon footer without accent lines (v8)
    IMPORTANT: No layout/width/height overrides for Home, modes, or .phone.
    Original v108 application dimensions are provided by assets/index.css.
    Only footer appearance is adjusted. */
@@ -64,7 +64,9 @@ html body #root .app > main.phone.phone:not(.analogLandscapeCam) > nav.bottomNav
 html body #root .app > main.phone.phone:not(.analogLandscapeCam):has(.analog-landing) > nav.bottomNav.fxhSevenNav.v201BottomNav {
   background: #0a0b0a !important;
   background-image: none !important;
-  border-top: 1px solid rgba(255,201,77,.18) !important;
+  border-top: 0 !important;
+  border-bottom: 0 !important;
+  box-shadow: none !important;
 }
 html body #root .app > main.phone.phone:not(.analogLandscapeCam):has(.analog-landing) > nav.bottomNav.fxhSevenNav.v201BottomNav > button:not(.active) {
   color: #c6c3b8 !important;
@@ -72,26 +74,24 @@ html body #root .app > main.phone.phone:not(.analogLandscapeCam):has(.analog-lan
 html body #root .app > main.phone.phone:not(.analogLandscapeCam):has(.analog-landing) > nav.bottomNav.fxhSevenNav.v201BottomNav > button.active {
   color: #ffca35 !important;
 }
-/* Coloured hairlines: 35MM yellow, Gallery cyan, Lab green, Profile/VHS red. */
-html body #root .app > main.phone.phone:not(.analogLandscapeCam) > nav.bottomNav.fxhSevenNav.v201BottomNav > button::before,
-html body #root .app > main.phone.phone:not(.analogLandscapeCam):has(.analog-landing) > nav.bottomNav.fxhSevenNav.v201BottomNav > button::before {
-  content: "" !important;
-  display: block !important;
-  position: absolute !important;
-  z-index: 2 !important;
-  top: 0 !important;
-  left: 12% !important;
-  right: 12% !important;
-  height: 2px !important;
-  border-radius: 999px !important;
-  pointer-events: none !important;
-  opacity: 1 !important;
+/* Remove ALL decorative thin lines, including inherited active-tab markers. */
+html body #root .app > main.phone.phone:not(.analogLandscapeCam) > nav.bottomNav.fxhSevenNav.v201BottomNav,
+html body #root .app > main.phone.phone:not(.analogLandscapeCam) > nav.bottomNav.fxhSevenNav.v201BottomNav::before,
+html body #root .app > main.phone.phone:not(.analogLandscapeCam) > nav.bottomNav.fxhSevenNav.v201BottomNav::after {
+  border-top: 0 !important;
+  border-bottom: 0 !important;
+  box-shadow: none !important;
 }
-html body #root .app > main.phone.phone:not(.analogLandscapeCam) > nav.bottomNav.fxhSevenNav.v201BottomNav > button:nth-child(1)::before {background: #ffca35 !important;}
-html body #root .app > main.phone.phone:not(.analogLandscapeCam) > nav.bottomNav.fxhSevenNav.v201BottomNav > button:nth-child(2)::before {background: #33d1ea !important;}
-html body #root .app > main.phone.phone:not(.analogLandscapeCam) > nav.bottomNav.fxhSevenNav.v201BottomNav > button:nth-child(3)::before {background: #71d26b !important;}
-html body #root .app > main.phone.phone:not(.analogLandscapeCam) > nav.bottomNav.fxhSevenNav.v201BottomNav > button:nth-child(4)::before {background: #ea4740 !important;}
-html body #root .app > main.phone.phone:not(.analogLandscapeCam) > nav.bottomNav.fxhSevenNav.v201BottomNav > button.active::before {height: 3px !important;}
+html body #root .app > main.phone.phone:not(.analogLandscapeCam) > nav.bottomNav.fxhSevenNav.v201BottomNav::before,
+html body #root .app > main.phone.phone:not(.analogLandscapeCam) > nav.bottomNav.fxhSevenNav.v201BottomNav::after,
+html body #root .app > main.phone.phone:not(.analogLandscapeCam) > nav.bottomNav.fxhSevenNav.v201BottomNav > button::before,
+html body #root .app > main.phone.phone:not(.analogLandscapeCam) > nav.bottomNav.fxhSevenNav.v201BottomNav > button::after {
+  content: none !important;
+  display: none !important;
+  background: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
 html body #root .app > main.phone.phone:not(.analogLandscapeCam) > nav.bottomNav.fxhSevenNav.v201BottomNav > button:focus-visible {outline: 2px solid #ffca35 !important; outline-offset: -2px !important;}
 @media (max-width: 350px) {
   html body #root .app > main.phone.phone:not(.analogLandscapeCam) > nav.bottomNav.fxhSevenNav.v201BottomNav > button svg {width: 20px !important;height: 20px !important;}
