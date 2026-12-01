@@ -49,10 +49,10 @@
   
   
   <!-- Fix 4 bottom tabs: equal-width columns + legible icons -->
-  <link rel="stylesheet" href="/assets/fxh-nav-v108-fix.css?v=20261201-08-no-lines" />
+  <link rel="stylesheet" href="/assets/fxh-nav-clean-v9.css?v=20261201-09" />
 
   <!-- Critical 4-tab layout: overrides v102 six-column rules before the full stylesheet updates. -->
-  <style id="fxh-four-tabs-critical-v8">
+  <style id="fxh-four-tabs-critical-v9">
     html body #root .app > main.phone.phone:not(.analogLandscapeCam) > nav.v201BottomNav.bottomNav.fxhSevenNav {
       display:grid!important;
       grid-template-columns:repeat(4,minmax(0,1fr))!important;
@@ -67,6 +67,20 @@
       grid-column:auto!important;justify-self:stretch!important;
       width:100%!important;min-width:0!important;margin:0!important;
       display:flex!important;align-items:center!important;justify-content:center!important;flex-direction:column!important;
+    }
+  </style>
+
+  <!-- Extra no-lines safeguard: no background stripes or pseudo-elements on the footer. -->
+  <style id="fxh-no-lines-v9">
+    html body #root .app > main.phone.phone > nav.v201BottomNav.bottomNav.fxhSevenNav::before,
+    html body #root .app > main.phone.phone > nav.v201BottomNav.bottomNav.fxhSevenNav::after,
+    html body #root .app > main.phone.phone > nav.v201BottomNav.bottomNav.fxhSevenNav > button::before,
+    html body #root .app > main.phone.phone > nav.v201BottomNav.bottomNav.fxhSevenNav > button::after {
+      content: none !important;
+      display: none !important;
+      background: transparent !important;
+      border: 0 !important;
+      box-shadow: none !important;
     }
   </style>
 
