@@ -31,7 +31,7 @@
   <link rel="preload" as="image" href="/assets/ae1-controls/ae1-finder.png" />
   <link rel="preload" as="image" href="/assets/ae1-controls/ae1-shutter.png" />
   <title>FXH CAM — Public Beta</title>
-  <!-- v108: original v102 Black Background Final Home restored; calibrated 12-film engine retained. -->
+  <!-- v108 Black Background Home; v108 original 430px maximum width from app styles. No custom wide desktop grid. -->
   <link rel="stylesheet" href="/assets/v98-welcome.css?v=107">
   <script defer src="/assets/v98-welcome.js?v=102"></script>
   <!-- Public Beta control must load before the camera app -->
@@ -49,10 +49,10 @@
   
   
   <!-- Fix 4 bottom tabs: equal-width columns + legible icons -->
-  <link rel="stylesheet" href="/assets/fxh-nav-v108-fix.css?v=20261201-03" />
+  <link rel="stylesheet" href="/assets/fxh-nav-v108-fix.css?v=20261201-07-original-size" />
 
   <!-- Critical 4-tab layout: overrides v102 six-column rules before the full stylesheet updates. -->
-  <style id="fxh-four-tabs-critical-v3">
+  <style id="fxh-four-tabs-critical-v7">
     html body #root .app > main.phone.phone:not(.analogLandscapeCam) > nav.v201BottomNav.bottomNav.fxhSevenNav {
       display:grid!important;
       grid-template-columns:repeat(4,minmax(0,1fr))!important;
