@@ -49,7 +49,27 @@
   
   
   <!-- Fix 4 bottom tabs: equal-width columns + legible icons -->
-  <link rel="stylesheet" href="/assets/fxh-nav-v108-fix.css?v=20261201-02" />
+  <link rel="stylesheet" href="/assets/fxh-nav-v108-fix.css?v=20261201-03" />
+
+  <!-- Critical 4-tab layout: overrides v102 six-column rules before the full stylesheet updates. -->
+  <style id="fxh-four-tabs-critical-v3">
+    html body #root .app > main.phone.phone:not(.analogLandscapeCam) > nav.v201BottomNav.bottomNav.fxhSevenNav {
+      display:grid!important;
+      grid-template-columns:repeat(4,minmax(0,1fr))!important;
+      grid-auto-flow:row!important;
+      grid-auto-columns:minmax(0,1fr)!important;
+      column-gap:0!important;
+      width:100%!important;
+      left:0!important;
+      right:0!important;
+    }
+    html body #root .app > main.phone.phone:not(.analogLandscapeCam) > nav.v201BottomNav.bottomNav.fxhSevenNav > button {
+      grid-column:auto!important;justify-self:stretch!important;
+      width:100%!important;min-width:0!important;margin:0!important;
+      display:flex!important;align-items:center!important;justify-content:center!important;flex-direction:column!important;
+    }
+  </style>
+
   <!-- Basic browser UI protection. This deters casual inspection only; client-side code can never be made completely inaccessible. -->
   <style>
     html, body, #root { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
