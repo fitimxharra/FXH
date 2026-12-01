@@ -101,19 +101,236 @@ html body .app .phone:has(.analog-landing) nav.v201BottomNav.bottomNav.fxhSevenN
 }
 
 
-/* FXH CAM v108 — desktop frame restoration (v6)
-   Removed wide 1160px Home-only view; the app must use the SAME
-   original 430px frame for Home, all three cameras, Gallery, Lab and Profile.
-   No mobile overrides. The film engine, camera and local Gallery are untouched. */
-@media screen and (min-width: 900px) {
-  html body #root .app > main.phone:not(.analogLandscapeCam) {
-    width: 430px !important;
-    max-width: 430px !important;
+/* FXH CAM v108 — desktop Home layout, 1 December 2026
+   Desktop-only. Preserve the v102 black analog mobile Home, the v108 film engine,
+   Gallery, Lab, and original Home button actions.
+   On wide screens the camera photograph and controls sit side by side, instead of
+   stretching a narrow mobile page into a desktop frame. */
+@media screen and (min-width: 900px) and (min-height: 600px) {
+  html body #root .app {
+    display: grid !important;
+    place-items: center !important;
+    min-height: 100dvh !important;
+    height: 100dvh !important;
+    width: 100% !important;
+    padding: 24px !important;
+    background: radial-gradient(circle at 50% 35%, #26201b 0%, #10100f 55%, #070808 100%) !important;
+    overflow: hidden !important;
+  }
+  html body #root .app .phone.analog:has(.analog-landing) {
+    --fxh-bottom-nav-h: 72px;
+    width: min(1160px, calc(100vw - 64px)) !important;
+    max-width: 1160px !important;
+    height: min(790px, calc(100dvh - 56px)) !important;
+    max-height: calc(100dvh - 56px) !important;
+    min-height: 0 !important;
+    padding: 0 !important;
+    margin: 0 auto !important;
+    border: 1px solid rgba(255, 199, 90, .27) !important;
+    border-radius: 24px !important;
+    box-shadow: 0 28px 90px rgba(0,0,0,.55) !important;
+    background: #120f0d !important;
+    overflow: hidden !important;
+    display: flex !important;
+    flex-direction: column !important;
+  }
+  html body #root .app .phone:has(.analog-landing) .screen.homeScreen.analog-landing {
+    width: 100% !important;
+    max-width: none !important;
+    min-height: 0 !important;
+    height: auto !important;
+    flex: 1 1 auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+  }
+  html body #root .app .phone .analog-landing .analog-scene {
+    width: 100% !important;
+    height: 100% !important;
+    max-height: 100% !important;
+    overflow: hidden !important;
+    background: #19130f !important;
+    isolation: isolate !important;
+    position: relative !important;
+  }
+  html body #root .app .phone .analog-landing .analog-background {
+    position: absolute !important;
+    inset: 0 0 0 auto !important;
+    left: auto !important;
+    right: 0 !important;
+    top: 0 !important;
+    bottom: 0 !important;
+    width: 57% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    object-position: 50% 54% !important;
+    opacity: 0 !important;
+    z-index: 0 !important;
+  }
+  html body #root .app .phone .analog-landing .analog-background.is-active {
+    opacity: 1 !important;
+  }
+  html body #root .app .phone .analog-landing .analog-scene::before {
+    content: "" !important;
+    display: block !important;
+    position: absolute !important;
+    inset: 0 !important;
+    z-index: 1 !important;
+    pointer-events: none !important;
+    background: linear-gradient(90deg,
+        #19130f 0%, #19130f 40%, rgba(25,19,15,.95) 46%,
+        rgba(25,19,15,.32) 58%, transparent 75%),
+      linear-gradient(0deg,rgba(8,8,8,.36),transparent 22%,transparent 75%,rgba(8,8,8,.20));
+  }
+  html body #root .app .phone .analog-landing .analog-scene::after {
+    content: none !important;
+  }
+  html body #root .app .phone .analog-landing .analog-content {
+    display: grid !important;
+    grid-template-columns: minmax(0, 46%) minmax(0, 54%) !important;
+    grid-template-rows: auto auto auto auto minmax(12px,1fr) auto auto !important;
+    width: 100% !important;
+    height: 100% !important;
+    min-height: 0 !important;
+    max-height: 100% !important;
+    margin: 0 !important;
+    padding: clamp(24px,4vh,42px) 5% clamp(25px,4vh,38px) !important;
+    align-items: center !important;
+    justify-items: stretch !important;
+    align-content: stretch !important;
+    column-gap: 4% !important;
+    row-gap: clamp(8px,1.65vh,14px) !important;
+    position: relative !important;
+    z-index: 2 !important;
+    background: transparent !important;
+    overflow: visible !important;
+  }
+  html body #root .app .phone .analog-landing .analog-brand,
+  html body #root .app .phone .analog-landing .analog-headline,
+  html body #root .app .phone .analog-landing .analog-formats,
+  html body #root .app .phone .analog-landing .analog-selected,
+  html body #root .app .phone .analog-landing .analog-camera-info,
+  html body #root .app .phone .analog-landing .analog-start {
+    width: 100% !important;
+    max-width: none !important;
     min-width: 0 !important;
-    margin-left: auto !important;
-    margin-right: auto !important;
+    height: auto !important;
+    position: relative !important;
+    grid-column: 1 !important;
+    align-self: center !important;
+    margin: 0 !important;
+    transform: none !important;
+    inset: auto !important;
+  }
+  html body #root .app .phone .analog-landing .analog-brand { grid-row: 1 !important; }
+  html body #root .app .phone .analog-landing .analog-brand-top { gap: 12px !important; }
+  html body #root .app .phone .analog-landing .analog-headline {
+    grid-row: 2 !important;
+    text-align: left !important;
+    font-size: clamp(42px, 4.5vw, 67px) !important;
+    line-height: .99 !important;
+    letter-spacing: -.025em !important;
+    white-space: normal !important;
+    text-wrap: balance !important;
+    padding: 12px 0 6px !important;
+    max-width: 100% !important;
+  }
+  html body #root .app .phone .analog-landing .analog-formats {
+    grid-row: 3 !important;
+    min-height: 54px !important;
+    padding: 5px !important;
+    border-radius: 18px !important;
+  }
+  html body #root .app .phone .analog-landing .analog-format {
+    font-size: clamp(17px,1.8vw,23px) !important;
+    min-height: 44px !important;
+  }
+  html body #root .app .phone .analog-landing .analog-selected {
+    grid-row: 4 !important;
+    color: #eaca72 !important;
+    letter-spacing: .13em !important;
+    text-align: center !important;
+    font-size: clamp(12px,1.2vw,15px) !important;
+    line-height: 1.4 !important;
+  }
+  html body #root .app .phone .analog-landing .analog-camera-space {
+    grid-column: 2 !important;
+    grid-row: 1 / 8 !important;
+    width: 100% !important;
+    height: 100% !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    pointer-events: none !important;
+  }
+  html body #root .app .phone .analog-landing .analog-camera-info {
+    grid-row: 6 !important;
+    text-align: left !important;
+    padding: 0 !important;
+  }
+  html body #root .app .phone .analog-landing .analog-camera-info h2 {
+    font-size: clamp(34px,4vw,54px) !important;
+    line-height: 1.04 !important;
+    margin: 0 !important;
+  }
+  html body #root .app .phone .analog-landing .analog-camera-info p {
+    font-size: clamp(14px,1.45vw,18px) !important;
+    line-height: 1.4 !important;
+    margin-top: 8px !important;
+  }
+  html body #root .app .phone .analog-landing .analog-start {
+    grid-row: 7 !important;
+    max-width: 295px !important;
+    width: 100% !important;
+    min-height: 58px !important;
+    padding: 10px 44px 10px 20px !important;
+    border-radius: 17px !important;
+    font-size: clamp(19px,2vw,24px) !important;
+    justify-self: start !important;
+    margin-top: 6px !important;
+  }
+  html body #root .app .phone:has(.analog-landing) nav.v201BottomNav.bottomNav.fxhSevenNav.fxh-v105-nav {
+    width: 100% !important;
+    height: 72px !important;
+    min-height: 72px !important;
+    max-height: 72px !important;
+    flex: 0 0 72px !important;
+    position: relative !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: auto !important;
+    border-radius: 0 !important;
+    border-top: 1px solid rgba(255, 201, 77, .23) !important;
+    background: #0a0b0a !important;
+    background-image: none !important;
+    box-sizing: border-box !important;
+    padding: 6px 8px !important;
+  }
+  html body #root .app .phone:has(.analog-landing) nav.v201BottomNav.bottomNav.fxhSevenNav.fxh-v105-nav > button {
+    min-height: 0 !important;
+    height: 100% !important;
+    border-radius: 12px !important;
   }
 }
+@media screen and (min-width: 900px) and (min-height: 600px) and (max-height: 740px) {
+  html body #root .app .phone .analog-landing .analog-content {
+    padding-top: 18px !important;
+    padding-bottom: 18px !important;
+    row-gap: 5px !important;
+  }
+  html body #root .app .phone .analog-landing .analog-headline {
+    font-size: clamp(38px,3.7vw,54px) !important;
+    padding: 4px 0 !important;
+  }
+  html body #root .app .phone .analog-landing .analog-camera-info h2 {
+    font-size: clamp(30px,3.4vw,46px) !important;
+  }
+  html body #root .app .phone .analog-landing .analog-start {
+    min-height: 49px !important;
+    margin-top: 0 !important;
+  }
+}
+
 
 /* FXH CAM v108 — FOUR-TAB FIX v3 — 1 Dec 2026
    Previous revisions were losing to the legacy v102 six-column rule.
@@ -198,65 +415,4 @@ html body #root .app > main.phone.phone:not(.analogLandscapeCam):has(.analog-lan
 @media (max-width:350px) {
  html body #root .app > main.phone.phone:not(.analogLandscapeCam) > nav.v201BottomNav.bottomNav.fxhSevenNav > button svg {width:21px!important;height:21px!important;}
  html body #root .app > main.phone.phone:not(.analogLandscapeCam) > nav.v201BottomNav.bottomNav.fxhSevenNav > button small {font-size:9px!important;}
-}
-
-
-/* FXH CAM v108 — colour accent line over each bottom tab — 1 Dec 2026
-   HOME = 35MM yellow, GALLERY = Polaroid cyan, LAB = custom green, PROFILE = VHS red. */
-html body #root .app > main.phone.phone:not(.analogLandscapeCam) > nav.v201BottomNav.bottomNav.fxhSevenNav > button {
-  position: relative !important;
-  overflow: visible !important;
-}
-html body #root .app > main.phone.phone:not(.analogLandscapeCam) > nav.v201BottomNav.bottomNav.fxhSevenNav > button::before {
-  content: "" !important;
-  display: block !important;
-  position: absolute !important;
-  top: 0 !important;
-  left: 12% !important;
-  right: 12% !important;
-  height: 2px !important;
-  border-radius: 999px !important;
-  opacity: .98 !important;
-  pointer-events: none !important;
-}
-html body #root .app > main.phone.phone:not(.analogLandscapeCam) > nav.v201BottomNav.bottomNav.fxhSevenNav > button:nth-child(1)::before {
-  background: #ffca35 !important;
-}
-html body #root .app > main.phone.phone:not(.analogLandscapeCam) > nav.v201BottomNav.bottomNav.fxhSevenNav > button:nth-child(2)::before {
-  background: #33d1ea !important;
-}
-html body #root .app > main.phone.phone:not(.analogLandscapeCam) > nav.v201BottomNav.bottomNav.fxhSevenNav > button:nth-child(3)::before {
-  background: #71d26b !important;
-}
-html body #root .app > main.phone.phone:not(.analogLandscapeCam) > nav.v201BottomNav.bottomNav.fxhSevenNav > button:nth-child(4)::before {
-  background: #ea4740 !important;
-}
-html body #root .app > main.phone.phone:not(.analogLandscapeCam) > nav.v201BottomNav.bottomNav.fxhSevenNav > button.active::before {
-  height: 3px !important;
-  left: 8% !important;
-  right: 8% !important;
-  box-shadow: 0 0 8px rgba(255,255,255,.08) !important;
-}
-@media (max-width: 420px) {
-  html body #root .app > main.phone.phone:not(.analogLandscapeCam) > nav.v201BottomNav.bottomNav.fxhSevenNav > button::before {
-    left: 10% !important;
-    right: 10% !important;
-  }
-}
-
-
-/* v108 cross-camera desktop restoration (2026-12-01)
-   All three selected camera modes must use the SAME wide desktop frame.
-   Previous selector .phone.analog matched 35MM only; Polaroid and VHS
-   reverted to a 430px phone card while inheriting desktop-sized typography. */
-@media screen and (min-width: 900px) and (min-height: 600px) {
-  html body #root .app .phone:has(.analog-landing-polaroid) .analog-landing-polaroid .analog-headline,
-  html body #root .app .phone:has(.analog-landing-polaroid) .analog-landing-polaroid .analog-camera-info h2,
-  html body #root .app .phone:has(.analog-landing-polaroid) .analog-landing-polaroid .analog-camera-info p {
-    color: #fff1d1 !important;
-    text-shadow: 0 2px 15px rgba(0,0,0,.22) !important;
-  }
-  html body #root .app .phone:has(.analog-landing-polaroid) .analog-landing-polaroid .analog-headline em {
-    color: #ffca35 !important;
-  }
 }
