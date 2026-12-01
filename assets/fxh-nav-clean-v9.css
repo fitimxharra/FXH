@@ -1,0 +1,123 @@
+/* FXH CAM v108 — navigation no-lines v9, fresh file to bypass stale v4 caches.
+   Keeps 4 evenly-spaced tabs, original 430px app layout, and no coloured top lines. */
+/* FXH CAM v108 — 4-icon footer without accent lines (v8)
+   IMPORTANT: No layout/width/height overrides for Home, modes, or .phone.
+   Original v108 application dimensions are provided by assets/index.css.
+   Only footer appearance is adjusted. */
+html body #root .app > main.phone.phone:not(.analogLandscapeCam) > nav.bottomNav.fxhSevenNav.v201BottomNav {
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  grid-auto-flow: row !important;
+  grid-auto-columns: minmax(0,1fr) !important;
+  align-items: stretch !important;
+  justify-items: stretch !important;
+  justify-content: stretch !important;
+  column-gap: 0 !important;
+  gap: 0 !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+  left: 0 !important;
+  right: 0 !important;
+}
+html body #root .app > main.phone.phone:not(.analogLandscapeCam) > nav.bottomNav.fxhSevenNav.v201BottomNav > button {
+  position: relative !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+  align-items: center !important;
+  justify-self: stretch !important;
+  align-self: stretch !important;
+  grid-column: auto !important;
+  grid-row: auto !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  height: 100% !important;
+  margin: 0 !important;
+  padding: 4px 2px !important;
+  gap: 3px !important;
+  border: 0 !important;
+  background: transparent !important;
+  opacity: 1 !important;
+  box-sizing: border-box !important;
+}
+html body #root .app > main.phone.phone:not(.analogLandscapeCam) > nav.bottomNav.fxhSevenNav.v201BottomNav > button svg {
+  width: 22px !important;
+  height: 22px !important;
+  display: block !important;
+  visibility: visible !important;
+  flex: none !important;
+  opacity: 1 !important;
+}
+html body #root .app > main.phone.phone:not(.analogLandscapeCam) > nav.bottomNav.fxhSevenNav.v201BottomNav > button small {
+  display: block !important;
+  visibility: visible !important;
+  width: 100% !important;
+  font-size: 10px !important;
+  font-weight: 700 !important;
+  text-align: center !important;
+  line-height: 1.2 !important;
+  opacity: 1 !important;
+  color: inherit !important;
+}
+/* Keep the original dark footer; preserve v108 size and placement. */
+html body #root .app > main.phone.phone:not(.analogLandscapeCam):has(.analog-landing) > nav.bottomNav.fxhSevenNav.v201BottomNav {
+  background: #0a0b0a !important;
+  background-image: none !important;
+  border-top: 0 !important;
+  border-bottom: 0 !important;
+  box-shadow: none !important;
+}
+html body #root .app > main.phone.phone:not(.analogLandscapeCam):has(.analog-landing) > nav.bottomNav.fxhSevenNav.v201BottomNav > button:not(.active) {
+  color: #c6c3b8 !important;
+}
+html body #root .app > main.phone.phone:not(.analogLandscapeCam):has(.analog-landing) > nav.bottomNav.fxhSevenNav.v201BottomNav > button.active {
+  color: #ffca35 !important;
+}
+/* Remove ALL decorative thin lines, including inherited active-tab markers. */
+html body #root .app > main.phone.phone:not(.analogLandscapeCam) > nav.bottomNav.fxhSevenNav.v201BottomNav,
+html body #root .app > main.phone.phone:not(.analogLandscapeCam) > nav.bottomNav.fxhSevenNav.v201BottomNav::before,
+html body #root .app > main.phone.phone:not(.analogLandscapeCam) > nav.bottomNav.fxhSevenNav.v201BottomNav::after {
+  border-top: 0 !important;
+  border-bottom: 0 !important;
+  box-shadow: none !important;
+}
+html body #root .app > main.phone.phone:not(.analogLandscapeCam) > nav.bottomNav.fxhSevenNav.v201BottomNav::before,
+html body #root .app > main.phone.phone:not(.analogLandscapeCam) > nav.bottomNav.fxhSevenNav.v201BottomNav::after,
+html body #root .app > main.phone.phone:not(.analogLandscapeCam) > nav.bottomNav.fxhSevenNav.v201BottomNav > button::before,
+html body #root .app > main.phone.phone:not(.analogLandscapeCam) > nav.bottomNav.fxhSevenNav.v201BottomNav > button::after {
+  content: none !important;
+  display: none !important;
+  background: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+html body #root .app > main.phone.phone:not(.analogLandscapeCam) > nav.bottomNav.fxhSevenNav.v201BottomNav > button:focus-visible {outline: 2px solid #ffca35 !important; outline-offset: -2px !important;}
+@media (max-width: 350px) {
+  html body #root .app > main.phone.phone:not(.analogLandscapeCam) > nav.bottomNav.fxhSevenNav.v201BottomNav > button svg {width: 20px !important;height: 20px !important;}
+  html body #root .app > main.phone.phone:not(.analogLandscapeCam) > nav.bottomNav.fxhSevenNav.v201BottomNav > button small {font-size: 9px !important;}
+}
+
+
+/* Definitive removal of decorative elements from current and legacy footer CSS.
+   Use an explicit specificity anchor and do not depend on :has() support. */
+html body #root .app > main.phone.phone nav.bottomNav.fxhSevenNav.v201BottomNav {
+  border-top: 0 !important;
+}
+html body #root .app > main.phone.phone nav.bottomNav.fxhSevenNav.v201BottomNav::before,
+html body #root .app > main.phone.phone nav.bottomNav.fxhSevenNav.v201BottomNav::after,
+html body #root .app > main.phone.phone nav.bottomNav.fxhSevenNav.v201BottomNav > button::before,
+html body #root .app > main.phone.phone nav.bottomNav.fxhSevenNav.v201BottomNav > button::after {
+  content: none !important;
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  width: 0 !important;
+  height: 0 !important;
+  background: none !important;
+  background-image: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
