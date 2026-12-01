@@ -1,0 +1,26 @@
+FXH CAM v108 — OLD BLACK LAYOUT RESTORED
+30 November 2026
+
+HOME layout: restored from 16 November 2026 "Black Background Final" v102.
+Kept: v108 film processing in assets/app.js and film-engine-v108.js, user Gallery,
+profile, camera and recording code, beta-status.json, and IndexedDB data layout.
+
+DEPLOY
+Upload/replace files in the existing fitimxharra/FXH main repository or
+public_html, preserving all existing paths. DO NOT delete older assets: the
+existing site provides assets/fxh-v102-stable.css,
+assets/v102-footer-lab-fix.css, assets/v102-orientation-stable.css,
+assets/v102-home-vhs-visibility.css, and assets/v98-welcome.js.
+
+IMPORTANT: This ZIP is an UPDATE OVERLAY, not a clean install into an empty host.
+Keep all previously deployed files that are not included in this ZIP.
+After deploying, allow the PWA service-worker update, close/reopen the app.
+Never clear site data, localStorage, IndexedDB, or installed PWA storage;
+photos and videos are stored locally.
+
+VISUAL CHANGES ONLY: old analog Home imagery, original responsive typography,
+35MM/Polaroid/VHS format tabs and large shoot button. The v106/v107 fixed
+photographic artwork and its overriding CSS are no longer loaded.
+
+STATUS: package prepared, not published; GitHub ChatGPT integration currently
+returns HTTP 403 on writes.

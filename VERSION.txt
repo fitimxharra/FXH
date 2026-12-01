@@ -1,1 +1,2 @@
-FXH CAM v108 — calibrated 12 film profiles, RGB tonal curves, selective LomoChrome, responsive v107 Home preserved — 21 November 2026
+FXH CAM v108 — restored Black Background Final v102 Home layout (30 November 2026).
+12 calibrated film presets and v108 image engine retained. No Gallery reset.

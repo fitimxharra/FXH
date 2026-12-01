@@ -1,5 +1,5 @@
 // bump this on every deploy so old caches get cleared
-const CACHE_NAME = "fxhcam-public-beta-v108";
+const CACHE_NAME = "fxhcam-v108-black-layout-restore-20261130";
 
 // Precache only the app shell. Mode photos load on demand and are cached
 // as they are fetched. Do not precache camera streams or user-created
@@ -9,17 +9,17 @@ const CORE_ASSETS = [
   "/index.html",
   "/film-test.html",
   "/manifest.webmanifest",
-  "/assets/app.js?v=108",
+  "/assets/app.js?v=108-black-layout-restore-20261130",
   "/assets/beta-control.js?v=107",
   "/assets/film-engine-v108.js?v=108",
-  "/assets/index.css?v=107",
-  "/assets/v95-camera.css?v=107",
+  "/assets/index.css?v=108-black-layout-restore",
+  "/assets/v95-camera.css?v=108-black-layout-restore",
   "/assets/v98-welcome.css?v=107",
-  "/assets/v103-welcome.js?v=107",
-  "/assets/v103-home.css?v=107",
-  "/assets/v105-premium.css?v=107",
-  "/assets/v106-exact.css?v=107",
-  "/assets/v107-responsive.css?v=107",
+  "/assets/v98-welcome.js?v=102",
+  "/assets/v102-footer-lab-fix.css?v=102-footer-lab-20261115",
+  "/assets/v102-orientation-stable.css?v=20261115-orientation2",
+  "/assets/v102-home-vhs-visibility.css?v=20261115-homevhs1",
+  "/assets/fxh-v102-stable.css?v=20261116-black-background-desktopfix-v2",
   "/assets/v107-hero.png",
   "/assets/v107-cards.png",
   "/assets/v107-analog-texture.jpg",
