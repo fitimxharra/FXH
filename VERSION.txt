@@ -1,2 +1,5 @@
+FXH CAM v110 — Lab color fixes (v109) and Distinct Films (v110)
+Published over 2026-12-01 stable layout; no landscape editor changes.
+
 FXH CAM v108 — restored Black Background Final v102 Home layout (30 November 2026).
 12 calibrated film presets and v108 image engine retained. No Gallery reset.
