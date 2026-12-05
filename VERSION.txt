@@ -1,2 +1,1 @@
-FXH CAM v108 — restored Black Background Final v102 Home layout (30 November 2026).
-12 calibrated film presets and v108 image engine retained. No Gallery reset.
+FXH CAM v114 — full landscape 3:2 Film Lab and 12 distinct film presets. Existing Gallery storage preserved.
