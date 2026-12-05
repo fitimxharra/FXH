@@ -1,5 +1,5 @@
 // bump this on every deploy so old caches get cleared
-const CACHE_NAME = "fxhcam-v114-20261205";
+const CACHE_NAME = "fxhcam-v108-original-sizing-v9-no-lines-20261201";
 
 // Precache only the app shell. Mode photos load on demand and are cached
 // as they are fetched. Do not precache camera streams or user-created
@@ -10,11 +10,10 @@ const CORE_ASSETS = [
   "/assets/fxh-nav-clean-v9.css?v=20261201-09",
   "/film-test.html",
   "/manifest.webmanifest",
-  "/assets/app.js?v=114",
+  "/assets/app.js?v=108-black-layout-restore-20261130",
   "/assets/beta-control.js?v=107",
-  "/assets/film-engine-v108.js?v=114",
+  "/assets/film-engine-v108.js?v=108",
   "/assets/index.css?v=108-black-layout-restore",
-  "/assets/fxh-v114-reference.css?v=114",
   "/assets/v95-camera.css?v=108-black-layout-restore",
   "/assets/v98-welcome.css?v=107",
   "/assets/v98-welcome.js?v=102",

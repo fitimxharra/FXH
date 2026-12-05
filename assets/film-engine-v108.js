@@ -5,27 +5,26 @@
  */
 (function (root) {
   'use strict';
-  const VERSION = '114.0';
+  const VERSION = '108.0';
   const PROFILES = Object.freeze({
     normal:     { toe:0, shoulder:0, r:0,g:0,b:0, sat:0, skin:1 },
     gold:       { toe:0.009, shoulder:0.020, r:0.014,g:0.004,b:-0.012, sat:0.025, skin:0.85 },
     agfa:       { toe:0.024, shoulder:0.043, r:0.002,g:0.001,b:-0.003, sat:0.005, skin:0.95 },
-    phoenix:    { toe:-0.035, shoulder:0.045, r:0.026,g:-0.009,b:-0.008, sat:0.125, skin:0.66 },
+    fuji:       { toe:0.026, shoulder:0.035, r:-0.003,g:0.003,b:0.004, sat:-0.005, skin:0.96 },
     cinestill:  { toe:0.020, shoulder:0.035, r:-0.012,g:0.001,b:0.021, sat:0.025, skin:0.83 },
     trix:       { toe:0.021, shoulder:0.034, r:0,g:0,b:0, sat:0, skin:1 },
-    portra800:  { toe:0.035, shoulder:0.040, r:0.015,g:-0.002,b:-0.012, sat:-0.075, skin:1 },
+    portra800:  { toe:0.032, shoulder:0.040, r:0.006,g:0.003,b:-0.004, sat:-0.025, skin:1 },
     velvia:     { toe:0.003, shoulder:0.021, r:0.001,g:0.002,b:0.001, sat:0.050, skin:0.80 },
-    aerochrome: { toe:-0.011, shoulder:0.041, r:0.005,g:-0.005,b:0.011, sat:0.105, skin:0.60 },
+    ektachrome: { toe:0.009, shoulder:0.018, r:0,g:0,b:0.002, sat:0.008, skin:1 },
     redscale:   { toe:0.020, shoulder:0.055, r:0.025,g:0.008,b:-0.025, sat:0.070, skin:0.50 },
     purple:     { toe:0.013, shoulder:0.024, r:0,g:0,b:0.003, sat:0.035, skin:0.70 },
     turquoise:  { toe:0.013, shoulder:0.028, r:-0.002,g:0.003,b:0.007, sat:0.028, skin:0.44 }
   });
-  const resolveTone = name => ({fuji:'portra800',ektachrome:'gold'})[name] || name;
   const clamp = (n, a=0, b=1) => n<a?a:n>b?b:n;
   const smoother = (a,b,v) => { const t=clamp((v-a)/(b-a)); return t*t*(3-2*t); };
   const number = (v, def=0) => Number.isFinite(Number(v)) ? Number(v) : def;
   function makeCurves(tone, settings={}) {
-    tone=resolveTone(tone); const p=PROFILES[tone] || PROFILES.normal;
+    const p=PROFILES[tone] || PROFILES.normal;
     const shadow = clamp(number(settings.shadowLift)/30,0,0.8);
     const toe = p.toe + shadow*0.034;
     const shoulder = p.shoulder;
@@ -48,7 +47,7 @@
   }
   const lutCache = new Map();
   function curves(tone,settings) {
-    const key=[tone,number(settings?.shadowLift),number(settings?.contrast),number(settings?.warmth)].join('|');
+    const key=[tone,number(settings?.shadowLift),number(settings?.contrast)].join('|');
     if (lutCache.has(key)) return lutCache.get(key);
     const result=makeCurves(tone,settings);
     if (lutCache.size>80) lutCache.clear();
@@ -115,7 +114,7 @@
     return rgbFromHsv(h+delta*blend,s,v);
   }
   function processPixels(data,width,height,tone,settings={}) {
-    tone=resolveTone(tone); const p=PROFILES[tone]||PROFILES.normal;
+    const p=PROFILES[tone]||PROFILES.normal;
     if(!data || !width || !height || data.length<width*height*4) return data;
     const lut=curves(tone,settings);
     const satSetting=number(settings.saturation);
@@ -147,11 +146,9 @@
         const v=.25+.75*(1-(r+g+b)/3);
         r=clamp(r*(1-.015*v));b=clamp(b*(1+.028*v));
       }
-      if(tone==='phoenix'){ const y=.22*r+.72*g+.06*b; r=clamp(r*1.07+y*.01);g=clamp(g*.955);b=clamp(b*.96); }
-      if(tone==='aerochrome'){ const oldR=r,oldG=g,oldB=b; const foliage=clamp((oldG-Math.max(oldR,oldB)*.72)*2.4);r=clamp(oldR*.83+foliage*.80);g=clamp(oldG*(1-foliage*.76));b=clamp(oldB*.83+foliage*.13); }
       if(tone==='purple'||tone==='turquoise') [r,g,b]=adjustSelective(r,g,b,tone,settings.fade);
       const lum=.2126*r+.7152*g+.0722*b;
-      const spread=(tone==='portra800'||tone==='agfa') ?
+      const spread=(tone==='portra800'||tone==='fuji'||tone==='agfa') ?
         1-0.18*hueWeight(hsv(r,g,b)[0],30,45) : 1;
       const factor=1+(saturation-1)*spread;
       r=clamp(lum+(r-lum)*factor);
@@ -162,7 +159,7 @@
     return data;
   }
   function applyRegion(ctx,x,y,width,height,tone,settings={}) {
-    tone=resolveTone(tone); if(!PROFILES[tone]||!ctx||width<=0||height<=0) return false;
+    if(!PROFILES[tone]||!ctx||width<=0||height<=0) return false;
     try {
       const frame=ctx.getImageData(x,y,width,height);
       processPixels(frame.data,width,height,tone,settings);
@@ -174,7 +171,7 @@
     }
   }
   function applyCanvas(ctx,width,height,tone,settings={}) {
-    tone=resolveTone(tone); if(!PROFILES[tone]||!ctx||width<=0||height<=0) return false;
+    if(!PROFILES[tone]||!ctx||width<=0||height<=0) return false;
     try {
       const frame=ctx.getImageData(0,0,width,height);
       processPixels(frame.data,width,height,tone,settings);
