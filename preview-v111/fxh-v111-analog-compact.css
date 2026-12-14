@@ -80,3 +80,182 @@ html body .app .phone .filmLabV13 .filmLabDock{box-sizing:border-box!important;m
  html body .app .phone .filmLabV13 .v13Actions > button{height:46px!important;min-height:44px!important}
  html body .app .phone .filmLabV13 .v13Actions > button small{display:none!important}
 }
+
+
+/* v111 compact Lab hotfix 2: photo, controls, and buttons must fit phone width.
+   Scoped exclusively to preview-v111 CSS; stable v110 remains untouched. */
+html body .app .phone:has(.filmLabV13) {
+ background:#080a09!important;
+}
+html body .app .phone .filmLabV13 {
+ box-sizing:border-box!important;
+ background:#080a09!important;
+ background-image:none!important;
+ max-width:100%!important;
+ padding-left:clamp(8px,2.5vw,13px)!important;
+ padding-right:clamp(8px,2.5vw,13px)!important;
+ padding-bottom:max(90px,env(safe-area-inset-bottom))!important;
+ overflow-x:hidden!important;
+ overflow-y:auto!important;
+}
+html body .app .phone .filmLabV13 > .analog-page-header {
+ margin-bottom:8px!important;
+}
+html body .app .phone .filmLabV13 > .v13Preview {
+ position:relative!important;
+ top:auto!important;left:auto!important;
+ z-index:1!important;
+ width:100%!important;
+ max-width:100%!important;
+ max-height:min(34dvh,285px)!important;
+ margin:0 0 8px!important;
+ padding:0!important;
+ background:#101312!important;
+ border:1px solid #313b36!important;
+ border-radius:14px!important;
+ overflow:hidden!important;
+ display:flex!important;
+ align-items:center!important;
+ justify-content:center!important;
+}
+html body .app .phone .filmLabV13 > .v13Preview > .v13PhotoBox {
+ position:relative!important;
+ display:flex!important;
+ align-items:center!important;
+ justify-content:center!important;
+ box-sizing:border-box!important;
+ border-radius:11px!important;
+ width:100%!important;
+ height:min(34dvh,285px)!important;
+ max-height:min(34dvh,285px)!important;
+ min-height:0!important;
+ margin:0!important;
+ padding:0!important;
+ aspect-ratio:auto!important;
+ overflow:hidden!important;
+ background:#101312!important;
+}
+html body .app .phone .filmLabV13 > .v13Preview > .v13PhotoBox > img {
+ display:block!important;
+ box-sizing:border-box!important;
+ width:100%!important;
+ height:100%!important;
+ max-width:100%!important;
+ max-height:100%!important;
+ object-fit:contain!important;
+ object-position:center!important;
+ border-radius:0!important;
+}
+html body .app .phone .filmLabV13 > .filmLabDock {
+ position:relative!important;
+ z-index:2!important;
+ display:grid!important;
+ grid-template-columns:repeat(4,minmax(0,1fr))!important;
+ grid-auto-flow:row!important;
+ width:100%!important;
+ max-width:100%!important;
+ min-width:0!important;
+ box-sizing:border-box!important;
+ margin:0 0 8px!important;
+ padding:4px!important;
+ gap:4px!important;
+ background:#0b100e!important;
+ border:1px solid #27322c!important;
+ border-radius:13px!important;
+ box-shadow:none!important;
+}
+html body .app .phone .filmLabV13 > .filmLabDock > button {
+ min-width:0!important;
+ max-width:100%!important;
+ width:100%!important;
+ height:49px!important;
+ min-height:49px!important;
+ margin:0!important;
+ padding:4px 2px!important;
+ border-radius:9px!important;
+ box-shadow:none!important;
+ overflow:hidden!important;
+}
+html body .app .phone .filmLabV13 > .filmLabDock > button > span {
+ font-size:9px!important;
+ white-space:nowrap!important;
+ text-overflow:ellipsis!important;
+}
+html body .app .phone .filmLabV13 > .filmLabDock > button > b {
+ font-size:10px!important;
+ white-space:nowrap!important;
+ overflow:hidden!important;
+ text-overflow:ellipsis!important;
+}
+html body .app .phone .filmLabV13 > .v13Actions {
+ position:relative!important;
+ inset:auto!important;
+ transform:none!important;
+ display:grid!important;
+ grid-template-columns:repeat(2,minmax(0,1fr))!important;
+ grid-template-rows:repeat(2,minmax(46px,auto))!important;
+ grid-auto-flow:row!important;
+ width:100%!important;
+ max-width:100%!important;
+ box-sizing:border-box!important;
+ gap:7px!important;
+ margin:0 0 12px!important;
+ padding:0!important;
+ background:none!important;
+ border:0!important;
+ box-shadow:none!important;
+ backdrop-filter:none!important;
+ overflow:visible!important;
+}
+html body .app .phone .filmLabV13 > .v13Actions > button {
+ position:relative!important;
+ grid-column:auto!important;grid-row:auto!important;
+ display:flex!important;
+ flex-direction:column!important;
+ align-items:center!important;justify-content:center!important;
+ box-sizing:border-box!important;
+ flex:none!important;
+ width:100%!important;max-width:100%!important;min-width:0!important;
+ min-height:48px!important;height:48px!important;
+ padding:4px 6px!important;margin:0!important;
+ border-radius:10px!important;overflow:hidden!important;
+}
+html body .app .phone .filmLabV13 > .v13Actions > button b {
+ font-size:11px!important;
+ white-space:nowrap!important;
+ text-overflow:ellipsis!important;
+}
+html body .app .phone .filmLabV13 > .v13Actions > button small {
+ display:block!important;
+ font-size:8px!important;
+ white-space:nowrap!important;
+ text-overflow:ellipsis!important;
+}
+html body .app .phone .filmLabV13 > .v13Actions > button:nth-child(2) {
+ background:#ffc653!important;
+ border:1px solid #ffc653!important;
+ color:#151009!important;
+}
+html body .app .phone .filmLabV13 > .v13Actions > button:nth-child(4) {
+ background:#182839!important;
+ border:1px solid #447db6!important;
+ color:#a7d4ff!important;
+}
+html body .app .phone .filmLabV13 > .filmLabDrawer {
+ box-sizing:border-box!important;
+ width:100%!important;max-width:100%!important;
+ min-width:0!important;
+ overflow-x:hidden!important;
+ margin:0 0 10px!important;
+}
+@media (orientation:landscape) and (max-height:520px) {
+ html body .app .phone .filmLabV13 > .v13Preview,
+ html body .app .phone .filmLabV13 > .v13Preview > .v13PhotoBox {
+  max-height:40dvh!important;
+  height:40dvh!important;
+ }
+ html body .app .phone .filmLabV13 > .v13Actions {
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  grid-template-rows:auto!important;
+ }
+}
