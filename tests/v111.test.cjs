@@ -53,7 +53,7 @@ test('35MM live preview uses same capture rendering and has video fallback',()=>
  assert.ok(css.includes('pointer-events:none'));
 });
 test('UI is scoped and old unstable landscape is absent',()=>{
- assert.ok(css.includes('.filmLabV13 .v13Actions'));
+ assert.ok(css.includes('.filmLabV13.fxh112AnalogCompact .v13Actions') || css.includes('.filmLabV13.fxh112AnalogCompact>.fxh112Actions'));
  assert.ok(css.includes('repeat(4,minmax(0,1fr))'));
  assert.ok(!css.includes('transform:rotate('));
  assert.ok(!app.includes('fxh114ExactMockup'));
