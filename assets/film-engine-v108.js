@@ -5,7 +5,7 @@
  */
 (function (root) {
   'use strict';
-  const VERSION = '110.0';
+  const VERSION = '111.0';
   const PROFILES = Object.freeze({
     normal:     { toe:0, shoulder:0, r:0,g:0,b:0, sat:0, skin:1 },
     gold:       { toe:0.009, shoulder:0.020, r:0.014,g:0.004,b:-0.012, sat:0.025, skin:0.85 },
@@ -128,7 +128,8 @@
     if(!data || !width || !height || data.length<width*height*4) return data;
     const lut=curves(tone,settings);
     const satSetting=number(settings.saturation);
-    let saturation=1+clamp(satSetting,-100,90)*0.0048+p.sat;
+    const intensity=clamp(number(settings.analogIntensity,1.18),1,1.35);
+    let saturation=1+clamp(satSetting,-100,90)*0.0048+p.sat*intensity;
     if(tone==='trix')saturation=0;
     let redscaleStrength=1;
     if(tone==='redscale') {
@@ -173,6 +174,23 @@
         [r,g,b]=adjustSelective(r,g,b,tone,settings.fade);
         const [h,s]=hsv(r,g,b),sky=Math.max(hueWeight(h,213,58),hueWeight(h,186,38)*.7),darken=.19*sky*s;
         r=clamp(r-darken*.36);g=clamp(g-darken*.42);b=clamp(b-darken*.68);
+      }
+      // Modest additional analog character, preserving neutral and skin areas.
+      if(tone==='gold') {
+        const y=.2126*r+.7152*g+.0722*b, sun=smoother(.32,.92,y);
+        r=clamp(r+.027*sun);g=clamp(g+.011*sun);b=clamp(b-.016*sun);
+      }
+      if(tone==='agfa'){
+        const [hh,ss]=hsv(r,g,b),warm=hueWeight(hh,5,51)*ss,leaf=hueWeight(hh,116,55)*ss;
+        r=clamp(r+.028*warm);g=clamp(g+.021*leaf);b=clamp(b-.017*warm-.011*leaf);
+      }
+      if(tone==='cinestill'){
+        const y=.2126*r+.7152*g+.0722*b,shadow=(1-smoother(.10,.64,y))*.035;
+        r=clamp(r-shadow*.4);b=clamp(b+shadow);
+      }
+      if(tone==='velvia'){
+        const [hh,ss]=hsv(r,g,b),land=hueWeight(hh,116,80)*ss+0.7*hueWeight(hh,215,65)*ss;
+        g=clamp(g+.023*land);b=clamp(b+.013*land);
       }
       if(tone==='purple'||tone==='turquoise') [r,g,b]=adjustSelective(r,g,b,tone,settings.fade);
       if(tint!==0) { g=clamp(g*(1-tint*.20));r=clamp(r*(1+tint*.042));b=clamp(b*(1+tint*.042)); }
