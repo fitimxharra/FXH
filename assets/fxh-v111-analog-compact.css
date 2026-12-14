@@ -1,0 +1,285 @@
+/* FXH CAM v111 — scoped analog and compact Lab controls. No global layout overrides. */
+.cameraV12.cameraV122.analogCameraMode .cameraV12Stage>.fxh111LiveCanvas{
+ position:absolute!important;inset:0!important;display:block!important;width:100%!important;height:100%!important;
+ opacity:0;z-index:2;pointer-events:none!important;object-fit:fill!important;background:transparent!important;
+}
+.cameraV12.cameraV122.analogCameraMode .cameraV12Stage:has(>.fxh111LiveCanvas[data-ready="true"])>.liveFilmOverlay,
+.cameraV12.cameraV122.analogCameraMode .cameraV12Stage:has(>.fxh111LiveCanvas[data-ready="true"])>.liveGlowLayer{display:none!important}
+.filmLabV13.fxh112AnalogCompact .v13Preview.fxh111ExportMatched{padding:0!important;background:transparent!important;display:block!important;overflow:hidden!important}
+.filmLabV13.fxh112AnalogCompact .v13Preview.fxh111ExportMatched .v13PhotoBox{aspect-ratio:auto!important;width:100%!important;max-width:100%!important;padding:0!important;background:#000!important}
+.filmLabV13.fxh112AnalogCompact .v13Preview.fxh111ExportMatched .v13PhotoBox img{display:block!important;width:100%!important;height:auto!important;max-width:100%!important;object-fit:contain!important;filter:none!important}
+.filmLabV13.fxh112AnalogCompact .v13Preview.fxh111ExportMatched .labFramePreview,
+.filmLabV13.fxh112AnalogCompact .v13Preview.fxh111ExportMatched .v13FilmTop,
+.filmLabV13.fxh112AnalogCompact .v13Preview.fxh111ExportMatched .v13FilmBottom,
+.filmLabV13.fxh112AnalogCompact .v13Preview.fxh111ExportMatched .v13Bloom,
+.filmLabV13.fxh112AnalogCompact .v13Preview.fxh111ExportMatched .v13Vignette{display:none!important}
+.filmLabV13.fxh112AnalogCompact .v13Actions{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:clamp(3px,1vw,8px)!important;width:100%!important;min-width:0!important;max-width:100%!important;padding:0!important;position:static!important;margin:10px 0 0!important}
+.filmLabV13.fxh112AnalogCompact .v13Actions>button{
+ min-width:0!important;width:100%!important;max-width:none!important;min-height:44px!important;height:auto!important;
+ padding:6px 2px!important;display:flex!important;flex-direction:column!important;align-items:center!important;
+ justify-content:center!important;gap:2px!important;border-radius:10px!important;line-height:1.1!important;white-space:normal!important
+}
+.filmLabV13.fxh112AnalogCompact .v13Actions>button b{font-size:clamp(8px,2.35vw,12px)!important;white-space:nowrap!important}
+.filmLabV13.fxh112AnalogCompact .v13Actions>button small{font-size:clamp(6px,1.55vw,9px)!important;line-height:1.1!important;white-space:nowrap!important;opacity:.78!important}
+.filmLabV13.fxh112AnalogCompact .v13Actions>button:last-child{color:#87c4ff!important;background:#182839!important;border:1px solid #447db6!important}
+.filmLabV13.fxh112AnalogCompact .filmLabFilmThumb{background-position:center!important;background-size:contain!important;background-repeat:no-repeat!important;background-color:#151918!important;height:68px!important}
+.filmLabV13.fxh112AnalogCompact .filmLabFilmGrid button{min-width:0!important;max-width:100%!important;padding:4px!important;display:flex!important;flex-direction:column!important;gap:3px!important;overflow:hidden!important}
+.filmLabV13.fxh112AnalogCompact .filmLabFilmName{width:100%!important;max-width:100%!important;display:block!important;font-size:10px!important;text-align:center!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+.filmLabV13.fxh112AnalogCompact .fxh111FilmMood{font-size:8px!important;color:#b6beb9!important;text-align:center!important;display:-webkit-box!important;-webkit-line-clamp:2!important;-webkit-box-orient:vertical!important;line-height:1.25!important;overflow:hidden!important;max-height:23px!important}
+.filmLabV13.fxh112AnalogCompact .filmLabDock{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:5px!important}
+.filmLabV13.fxh112AnalogCompact .filmLabDock>button{min-width:0!important;padding:4px 1px!important;height:48px!important}
+@media(max-width:360px){
+ .filmLabV13.fxh112AnalogCompact .v13Actions>button{padding:5px 1px!important;min-height:42px!important}
+ .filmLabV13.fxh112AnalogCompact .v13Actions>button small{display:none!important}
+ .filmLabV13.fxh112AnalogCompact .filmLabDock>button b{font-size:9px!important;max-width:100%!important}
+ .filmLabV13.fxh112AnalogCompact .filmLabFilmGrid{gap:4px!important}
+ .filmLabV13.fxh112AnalogCompact .fxh111FilmMood{font-size:7.5px!important}
+}
+@media(orientation:landscape) and (max-height:440px){
+ .filmLabV13.fxh112AnalogCompact .v13Actions{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+ .filmLabV13.fxh112AnalogCompact .filmLabDock>button{height:40px!important}
+}
+
+/* FXH CAM v111: compact textured analog editing station.
+   Only Lab screen; never rotates DOM or changes Home, Gallery, Camera screens. */
+html body .app .phone .filmLabV13.fxh112AnalogCompact{
+ --fxh112gold:#ffc653;
+ box-sizing:border-box!important;
+ color:#f7f1e7!important;
+ background-color:#080b09!important;
+ background-image:
+   radial-gradient(ellipse at 85% 7%,rgba(255,182,55,.10),transparent 45%),
+   radial-gradient(ellipse at 5% 80%,rgba(165,109,37,.07),transparent 40%),
+   repeating-linear-gradient(0deg,rgba(255,255,255,.011) 0px,rgba(255,255,255,.011) 1px,transparent 1px,transparent 4px)!important;
+ border:0!important;
+ padding-left:clamp(9px,3vw,14px)!important;
+ padding-right:clamp(9px,3vw,14px)!important;
+ padding-bottom:calc(70px + env(safe-area-inset-bottom,0px))!important;
+ overflow-x:hidden!important;
+ overflow-y:auto!important;
+ scrollbar-width:none!important;
+}
+html body .app .phone .filmLabV13.fxh112AnalogCompact::-webkit-scrollbar{display:none!important}
+html body .app .phone .filmLabV13.fxh112AnalogCompact>.analog-page-header{
+ position:relative!important;
+ height:clamp(46px,8.3dvh,62px)!important;
+ min-height:0!important;
+ margin:0 0 2px!important;
+ padding:0!important;
+}
+html body .app .phone .filmLabV13.fxh112AnalogCompact .analog-brand-top{
+ height:100%!important;min-height:0!important;align-items:center!important;
+}
+html body .app .phone .filmLabV13.fxh112AnalogCompact .analog-fxh img{
+ max-height:clamp(39px,7dvh,56px)!important;
+ width:auto!important;object-fit:contain!important;
+}
+html body .app .phone .filmLabV13.fxh112AnalogCompact .analog-user-mark,
+html body .app .phone .filmLabV13.fxh112AnalogCompact .analog-user-photo{
+ width:clamp(26px,5dvh,39px)!important;
+ height:clamp(26px,5dvh,39px)!important;
+}
+html body .app .phone .filmLabV13.fxh112AnalogCompact .analog-user-name{
+ font-size:clamp(11px,3vw,15px)!important;
+}
+html body .app .phone .filmLabV13.fxh112AnalogCompact>.fxh112LabRibbon{
+ display:flex!important;align-items:center!important;gap:6px!important;
+ box-sizing:border-box!important;min-height:23px!important;
+ padding:0 6px 5px!important;
+ margin:0 0 5px!important;
+ border-bottom:1px solid rgba(255,198,83,.24)!important;
+ letter-spacing:.11em!important;
+ background:transparent!important;
+ overflow:hidden!important;
+}
+html body .app .phone .filmLabV13.fxh112AnalogCompact .fxh112RibbonDot{
+ flex:0 0 5px!important;width:5px!important;height:5px!important;
+ border-radius:50%!important;background:#ffc653!important;
+ box-shadow:0 0 6px #ffc65370!important;
+}
+html body .app .phone .filmLabV13.fxh112AnalogCompact .fxh112LabRibbon b{
+ color:#ffc653!important;font-size:9px!important;
+ font-family:"Courier New",monospace!important;white-space:nowrap!important;
+}
+html body .app .phone .filmLabV13.fxh112AnalogCompact .fxh112LabRibbon>span:last-child{
+ color:#9d998d!important;font-size:8px!important;
+ white-space:nowrap!important;margin-left:auto!important;
+}
+html body .app .phone .filmLabV13.fxh112AnalogCompact>.v13Preview{
+ position:relative!important;
+ z-index:1!important;
+ top:auto!important;inset:auto!important;
+ display:flex!important;align-items:center!important;justify-content:center!important;
+ box-sizing:border-box!important;
+ width:100%!important;height:auto!important;
+ min-height:0!important;
+ max-height:clamp(145px,31dvh,295px)!important;
+ padding:0!important;margin:0 0 9px!important;
+ border:1px solid rgba(255,198,83,.43)!important;
+ border-radius:14px!important;
+ background:#060807!important;
+ overflow:hidden!important;
+ box-shadow:0 6px 24px rgba(0,0,0,.30),inset 0 0 0 2px rgba(255,198,83,.04)!important;
+}
+html body .app .phone .filmLabV13.fxh112AnalogCompact>.v13Preview>.v13PhotoBox{
+ position:relative!important;
+ box-sizing:border-box!important;
+ display:flex!important;align-items:center!important;justify-content:center!important;
+ width:100%!important;height:clamp(145px,31dvh,295px)!important;
+ max-width:100%!important;max-height:clamp(145px,31dvh,295px)!important;
+ min-height:0!important;min-width:0!important;
+ aspect-ratio:auto!important;
+ margin:0!important;padding:0!important;border:0!important;
+ background:#060807!important;
+ overflow:hidden!important;
+ border-radius:12px!important;
+}
+html body .app .phone .filmLabV13.fxh112AnalogCompact>.v13Preview>.v13PhotoBox>img{
+ display:block!important;
+ width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;
+ object-fit:contain!important;object-position:center!important;
+ margin:0!important;padding:0!important;border-radius:0!important;
+}
+html body .app .phone .filmLabV13.fxh112AnalogCompact>.fxh112Dock{
+ position:relative!important;z-index:3!important;
+ box-sizing:border-box!important;
+ display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;
+ grid-auto-flow:row!important;
+ gap:clamp(3px,1vw,6px)!important;
+ width:100%!important;max-width:100%!important;min-width:0!important;
+ padding:4px!important;margin:0 0 7px!important;
+ border:1px solid rgba(221,172,69,.25)!important;
+ border-radius:12px!important;
+ background:linear-gradient(145deg,#171912,#090d0b)!important;
+ box-shadow:inset 0 1px rgba(255,255,255,.06),0 3px 10px rgba(0,0,0,.25)!important;
+}
+html body .app .phone .filmLabV13.fxh112AnalogCompact>.fxh112Dock>button{
+ box-sizing:border-box!important;display:flex!important;flex-direction:column!important;
+ align-items:center!important;justify-content:center!important;
+ width:100%!important;min-width:0!important;max-width:100%!important;
+ height:clamp(39px,6dvh,47px)!important;
+ min-height:39px!important;max-height:47px!important;
+ margin:0!important;padding:3px 1px!important;
+ border:1px solid #3c3e32!important;border-radius:8px!important;
+ background:linear-gradient(155deg,#202319,#101612)!important;
+ box-shadow:inset 0 1px rgba(255,255,255,.06)!important;
+ overflow:hidden!important;
+}
+html body .app .phone .filmLabV13.fxh112AnalogCompact>.fxh112Dock>button.active{
+ border-color:#e6b750!important;
+ background:linear-gradient(155deg,#332b1b,#19180f)!important;
+}
+html body .app .phone .filmLabV13.fxh112AnalogCompact>.fxh112Dock>button>span{
+ color:#ddd0b5!important;font-size:clamp(8px,2.15vw,10px)!important;
+ font-weight:900!important;letter-spacing:.09em!important;
+ line-height:1.1!important;
+}
+html body .app .phone .filmLabV13.fxh112AnalogCompact>.fxh112Dock>button>b{
+ color:#ffc653!important;
+ font-family:Georgia,serif!important;
+ font-size:clamp(10px,2.7vw,12px)!important;
+ font-style:italic!important;
+ font-weight:700!important;line-height:1.2!important;
+ max-width:100%!important;white-space:nowrap!important;
+ overflow:hidden!important;text-overflow:ellipsis!important;
+}
+html body .app .phone .filmLabV13.fxh112AnalogCompact>.fxh112Actions{
+ display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+ grid-template-rows:repeat(2,clamp(40px,6dvh,47px))!important;
+ grid-auto-flow:row!important;
+ box-sizing:border-box!important;position:relative!important;
+ inset:auto!important;top:auto!important;bottom:auto!important;left:auto!important;right:auto!important;
+ transform:none!important;translate:none!important;z-index:5!important;
+ width:100%!important;min-width:0!important;max-width:100%!important;
+ height:auto!important;min-height:0!important;
+ padding:0!important;margin:0 0 7px!important;
+ gap:clamp(5px,1.4vw,8px)!important;
+ background:none!important;border:0!important;
+ box-shadow:none!important;backdrop-filter:none!important;overflow:visible!important;
+}
+html body .app .phone .filmLabV13.fxh112AnalogCompact>.fxh112Actions>button{
+ position:relative!important;grid-column:auto!important;grid-row:auto!important;
+ box-sizing:border-box!important;
+ display:flex!important;flex-direction:row!important;
+ align-items:center!important;justify-content:center!important;
+ flex:0 0 auto!important;
+ gap:clamp(3px,1.2vw,8px)!important;
+ width:100%!important;min-width:0!important;max-width:100%!important;
+ height:100%!important;min-height:0!important;max-height:100%!important;
+ padding:3px 6px!important;margin:0!important;
+ border-radius:10px!important;border:1px solid #5c5135!important;
+ background:linear-gradient(135deg,#24241d,#111512)!important;
+ color:#f7ebd3!important;box-shadow:inset 0 1px rgba(255,255,255,.075)!important;
+ white-space:nowrap!important;overflow:hidden!important;
+}
+html body .app .phone .filmLabV13.fxh112AnalogCompact>.fxh112Actions>button:before{
+ display:inline-block!important;
+ flex:0 0 15px!important;
+ font:700 16px/1 Arial,sans-serif!important;
+ color:inherit!important;text-align:center!important;
+ content:"↻"!important;
+}
+html body .app .phone .filmLabV13.fxh112AnalogCompact>.fxh112Actions>button:nth-child(2){
+ background:linear-gradient(135deg,#ffdb82,#f3ae2e)!important;
+ color:#1b160c!important;border-color:#ffe09b!important;
+ box-shadow:0 3px 12px rgba(243,174,46,.16)!important;
+}
+html body .app .phone .filmLabV13.fxh112AnalogCompact>.fxh112Actions>button:nth-child(2):before{content:"▣"!important}
+html body .app .phone .filmLabV13.fxh112AnalogCompact>.fxh112Actions>button:nth-child(3){
+ background:linear-gradient(135deg,#2c2515,#151713)!important;
+ color:#ffce67!important;border-color:#b48b3f!important;
+}
+html body .app .phone .filmLabV13.fxh112AnalogCompact>.fxh112Actions>button:nth-child(3):before{content:"⇩"!important}
+html body .app .phone .filmLabV13.fxh112AnalogCompact>.fxh112Actions>button:nth-child(4){
+ background:linear-gradient(135deg,#20384a,#102331)!important;
+ color:#a5d4fc!important;border-color:#5486ae!important;
+}
+html body .app .phone .filmLabV13.fxh112AnalogCompact>.fxh112Actions>button:nth-child(4):before{content:"↗"!important}
+html body .app .phone .filmLabV13.fxh112AnalogCompact>.fxh112Actions>button>b{
+ display:block!important;flex:0 1 auto!important;min-width:0!important;
+ font-size:clamp(10px,2.7vw,13px)!important;
+ font-weight:900!important;line-height:1.1!important;
+ overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important;
+}
+html body .app .phone .filmLabV13.fxh112AnalogCompact>.fxh112Actions>button>small{
+ display:none!important;
+}
+html body .app .phone .filmLabV13.fxh112AnalogCompact>.filmLabDrawer{
+ position:relative!important;z-index:3!important;
+ box-sizing:border-box!important;
+ width:100%!important;max-width:100%!important;
+ border:1px solid #6a5029!important;
+ border-radius:12px!important;
+ background:linear-gradient(145deg,#161c17,#0b100d)!important;
+ box-shadow:0 5px 20px rgba(0,0,0,.2)!important;
+ margin:0 0 10px!important;padding:8px!important;
+ overflow-x:hidden!important;
+}
+html body .app .phone .filmLabV13.fxh112AnalogCompact .filmLabFilmThumb{
+ height:58px!important;
+}
+html body .app .phone .filmLabV13.fxh112AnalogCompact .fxh111FilmMood{
+ color:#bca77a!important;
+}
+/* Keep buttons accessible on small phones and portrait Chrome custom tabs. */
+@media (max-width:360px){
+ html body .app .phone .filmLabV13.fxh112AnalogCompact>.fxh112Actions{
+  gap:4px!important;
+ }
+ html body .app .phone .filmLabV13.fxh112AnalogCompact>.fxh112Actions>button{
+  padding:2px 3px!important;
+ }
+ html body .app .phone .filmLabV13.fxh112AnalogCompact>.fxh112Actions>button:before{
+  flex-basis:12px!important;font-size:13px!important;
+ }
+}
+@media (orientation:landscape) and (max-height:520px){
+ html body .app .phone .filmLabV13.fxh112AnalogCompact>.v13Preview,
+ html body .app .phone .filmLabV13.fxh112AnalogCompact>.v13Preview>.v13PhotoBox{
+  max-height:34dvh!important;height:34dvh!important;
+ }
+ html body .app .phone .filmLabV13.fxh112AnalogCompact>.fxh112Actions{
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  grid-template-rows:40px!important;
+ }
+}
