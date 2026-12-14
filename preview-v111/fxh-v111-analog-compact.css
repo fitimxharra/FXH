@@ -39,3 +39,44 @@
  .filmLabV13 .v13Actions{grid-template-columns:repeat(4,minmax(0,1fr))!important}
  .filmLabV13 .filmLabDock>button{height:40px!important}
 }
+
+/* v111 preview hotfix: legacy v13 rules used left:50%, translate(-50%)
+   and pinned every action to grid-row 1, clipping Retake/Save on phones. */
+html body .app .phone .filmLabV13 .v13Actions{
+ box-sizing:border-box!important;position:relative!important;
+ inset:auto!important;top:auto!important;left:auto!important;right:auto!important;bottom:auto!important;
+ transform:none!important;translate:none!important;
+ margin:10px 0 12px!important;padding:5px!important;
+ width:100%!important;max-width:100%!important;min-width:0!important;
+ display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;
+ grid-template-rows:auto!important;grid-auto-flow:row!important;
+ align-items:stretch!important;justify-items:stretch!important;
+ gap:4px!important;overflow:visible!important;
+}
+html body .app .phone .filmLabV13 .v13Actions > button{
+ position:relative!important;grid-row:auto!important;grid-column:auto!important;
+ box-sizing:border-box!important;flex:none!important;
+ display:flex!important;justify-content:center!important;align-items:center!important;
+ margin:0!important;padding:5px 2px!important;
+ width:100%!important;min-width:0!important;max-width:none!important;
+ height:50px!important;min-height:48px!important;
+ font-size:10px!important;line-height:1.05!important;text-align:center!important;
+ white-space:normal!important;overflow:hidden!important;
+}
+html body .app .phone .filmLabV13 .v13Actions > button b{
+ display:block!important;max-width:100%!important;font-size:clamp(8px,2.4vw,12px)!important;
+ line-height:1.1!important;white-space:nowrap!important;
+}
+html body .app .phone .filmLabV13 .v13Actions > button small{
+ display:block!important;max-width:100%!important;
+ font-size:clamp(6px,1.7vw,9px)!important;line-height:1.1!important;
+ white-space:normal!important;overflow-wrap:normal!important;
+}
+html body .app .phone .filmLabV13{max-width:100%!important;overflow-x:hidden!important}
+html body .app .phone .filmLabV13 .v13Preview,
+html body .app .phone .filmLabV13 .filmLabDock{box-sizing:border-box!important;max-width:100%!important;min-width:0!important}
+@media(max-width:360px){
+ html body .app .phone .filmLabV13 .v13Actions{gap:3px!important;padding:4px!important}
+ html body .app .phone .filmLabV13 .v13Actions > button{height:46px!important;min-height:44px!important}
+ html body .app .phone .filmLabV13 .v13Actions > button small{display:none!important}
+}
