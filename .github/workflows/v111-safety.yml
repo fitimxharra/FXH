@@ -1,0 +1,31 @@
+name: FXH CAM v111 safety checks
+on:
+  push:
+    branches:
+      - feature/v111-analog-preview-share-20261214
+      - release/v111-analog-safe-20261215
+  pull_request:
+    paths:
+      - "assets/app.js"
+      - "assets/film-engine-v108.js"
+      - "assets/fxh-v111-analog-compact.css"
+      - "index.html"
+      - "sw.js"
+      - "tests/v111.test.cjs"
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Check JS syntax
+        run: |
+          node --check assets/app.js
+          node --check assets/film-engine-v108.js
+          node --check sw.js
+      - name: Run analog engine and UI checks
+        run: node --test tests/v111.test.cjs
