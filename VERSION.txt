@@ -1,3 +1,7 @@
+FXH CAM v111 (TEST BRANCH) — 2026-12-14
+Includes: stronger analog film character, camera Canvas live preview, Lab preview rendered using export pipeline, Share photo action and compact film thumbnails/UI.
+Base: stable v110. Not published to main; requires real-device testing before release.
+
 FXH CAM v110 — Lab color fixes (v109) and Distinct Films (v110)
 Published over 2026-12-01 stable layout; no landscape editor changes.
 
