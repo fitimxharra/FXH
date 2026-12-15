@@ -15,7 +15,7 @@ vm.runInNewContext(engineSrc,{window:win,console,Uint8Array,Math,Number,Map,Obje
 const engine=win.FXHFilmV108;
 test('v111 has exactly 12 working film profiles',()=>{
  assert.equal(Object.keys(engine.PROFILES).length,12);
- assert.equal(engine.VERSION,'111.0');
+ assert.equal(engine.VERSION,'111.1');
  const sample=Uint8ClampedArray.from([35,80,40,255,210,145,95,255,78,155,230,255,245,240,220,255]);
  const outputs={};
  for(const name of Object.keys(engine.PROFILES)){
@@ -38,8 +38,8 @@ test('legacy photos still resolve retired stock names',()=>{
 });
 test('Lab offers four export actions using one export renderer',()=>{
  assert.ok(app.includes('async function fxhShare111'));
- assert.ok(app.includes('await ge()'));
- assert.ok(app.includes('await ge(1200)'));
+ assert.ok(app.includes('await ge(0,true)'));
+ assert.ok(app.includes('fxhReady111.blob'));
  assert.ok(app.includes('navigator.canShare'));
  assert.ok(app.includes('children:`Share`'));
  assert.ok(app.includes('fxh111ExportMatched'));
@@ -60,9 +60,37 @@ test('UI is scoped and old unstable landscape is absent',()=>{
  assert.ok(!app.includes('fxh115EditPhoto'));
 });
 test('cache keys and index references agree',()=>{
- const appFile='/assets/app.js?v=111-analog-live-preview-share-20261214';
- const colorFile='/assets/film-engine-v108.js?v=111-analog-20261214';
- const uiFile='/assets/fxh-v111-analog-compact.css?v=111-20261214';
+ const appFile='/assets/app.js?v=1111-app-20261215';
+ const colorFile='/assets/film-engine-v108.js?v=1111-film-20261215';
+ const uiFile='/assets/fxh-v111-analog-compact.css?v=1111-ui-20261215';
  for(const asset of [appFile,colorFile,uiFile]){assert.ok(html.includes(asset));assert.ok(sw.includes(asset));}
- assert.ok(sw.includes('fxhcam-v111-analog-compact-20261214'));
+ assert.ok(sw.includes('fxhcam-v1111-stability-20261215'));
+});
+
+test('all 12 films differ on a diverse deterministic RGB fixture and preserve alpha',()=>{
+ const sample=[];
+ for(let r=0;r<=255;r+=51)for(let g=0;g<=255;g+=51)for(let b=0;b<=255;b+=51)sample.push(r,g,b,173);
+ const results=new Set();
+ for(const name of Object.keys(engine.PROFILES)){
+  const a=Uint8ClampedArray.from(sample),b=Uint8ClampedArray.from(sample);
+  engine.processPixels(a,216,1,name,{});engine.processPixels(b,216,1,name,{});
+  assert.deepEqual(a,b);for(let i=3;i<a.length;i+=4)assert.equal(a[i],173);
+  results.add(a.join(','));
+ }
+ assert.equal(results.size,12);
+});
+test('versioned worker preserves other caches and waits for safe activation',()=>{
+ assert.ok(sw.includes('key.startsWith("fxhcam-")'));
+ assert.ok(!sw.includes('self.skipWaiting()'));
+ assert.ok(!sw.includes('ignoreSearch: true'));
+ assert.ok(sw.includes('await caches.delete(CACHE_NAME)'));
+ assert.ok(sw.includes('const REQUIRED'));
+});
+test('prepared file is passed directly to native share and Gallery save is awaited',()=>{
+ const share=app.slice(app.indexOf('async function fxhShare111'),app.indexOf('return(0,R.jsxs)(`section`,{className:`filmLabV13 hasAnalogHeader`'));
+ assert.ok(share.includes('await navigator.share({files:[file]'));
+ assert.ok(!share.includes('await ge('));
+ assert.ok(app.includes('await s({...p'));
+ assert.ok(app.includes('await fxhTx(db,store=>store.put(record))'));
+ assert.ok(app.includes('originalImageBlob'));
 });
