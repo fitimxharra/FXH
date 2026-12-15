@@ -60,11 +60,11 @@ test('UI is scoped and old unstable landscape is absent',()=>{
  assert.ok(!app.includes('fxh115EditPhoto'));
 });
 test('cache keys and index references agree',()=>{
- const appFile='/assets/app.js?v=1111-app-20261215';
+ const appFile='/assets/app.js?v=1111-app-r2-20261215';
  const colorFile='/assets/film-engine-v108.js?v=1111-film-20261215';
  const uiFile='/assets/fxh-v111-analog-compact.css?v=1111-ui-20261215';
  for(const asset of [appFile,colorFile,uiFile]){assert.ok(html.includes(asset));assert.ok(sw.includes(asset));}
- assert.ok(sw.includes('fxhcam-v1111-stability-20261215'));
+ assert.ok(sw.includes('fxhcam-v1111-stability-r2-20261215'));
 });
 
 test('all 12 films differ on a diverse deterministic RGB fixture and preserve alpha',()=>{
@@ -102,4 +102,11 @@ test('final release UI stays compact with four full-width, unclipped actions',()
  assert.ok(css.includes('grid-template-columns:repeat(2,minmax(0,1fr))'));
  assert.ok(css.includes('fxh112Actions>button:nth-child(4)'));
  assert.ok(app.includes('i(`filmLab`),te.current=!1},0)'));
+});
+
+test('Lab actions have stable accessible names and Gallery deletes are explicit',()=>{
+ for(const label of ['Retake','Save','Download','Share'])assert.ok(app.includes('"aria-label":`'+label+'`'));
+ assert.ok(app.includes('"data-shot-id":e.id'));
+ assert.ok(app.includes('await fxhTx(db,store=>store.delete(e))'));
+ assert.ok(!app.includes('i=r.filter(e=>!n.has(e))'));
 });
