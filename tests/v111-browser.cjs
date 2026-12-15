@@ -50,13 +50,15 @@ async function run(type,name,width,height,base){
   await page.evaluate(async()=>{
    const canvas=document.createElement('canvas');canvas.width=480;canvas.height=320;const ctx=canvas.getContext('2d');
    ctx.fillStyle='#b87741';ctx.fillRect(0,0,240,320);ctx.fillStyle='#338abb';ctx.fillRect(240,0,240,320);
-   const imageBlob=await new Promise(r=>canvas.toBlob(r,'image/jpeg',.94));
+   const image=canvas.toDataURL('image/jpeg',.94);
+   if(!image.startsWith('data:image/jpeg;'))throw Error('Fixture JPEG encoding failed');
    await new Promise((resolve,reject)=>{
     const q=indexedDB.open('fxhcam',1);q.onerror=()=>reject(q.error);
     q.onupgradeneeded=()=>q.result.createObjectStore('shots',{keyPath:'id'});
     q.onsuccess=()=>{const db=q.result,tx=db.transaction('shots','readwrite');
-      tx.objectStore('shots').put({id:'v111-fixture',createdAt:Date.now(),imageBlob,type:'analog',film:'Gold',filmId:'gold',filmTone:'gold',filmName:'Gold',filmBaked:true,camera:'Canon AE-1',liked:true,aspect:'35mm',settings:{}});
-      tx.oncomplete=()=>{db.close();resolve()};tx.onerror=()=>{db.close();reject(tx.error)};
+      const put=tx.objectStore('shots').put({id:'v111-fixture',createdAt:Date.now(),image,type:'analog',film:'Gold',filmId:'gold',filmTone:'gold',filmName:'Gold',filmBaked:true,camera:'Canon AE-1',liked:true,aspect:'35mm',settings:{}});
+      put.onerror=()=>reject(Error('Fixture put: '+(put.error?.message||'unknown')));
+      tx.oncomplete=()=>{db.close();resolve()};tx.onabort=()=>{db.close();reject(Error('Fixture transaction aborted: '+(tx.error?.message||'unknown')))};
     };
    });
   });
