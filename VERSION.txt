@@ -1,3 +1,6 @@
+FXH CAM v111.1 retry 2 — 2026-12-15
+Accessible export controls, explicit gallery deletion instead of snapshot reconciliation, deterministic test fixture, matched Polaroid export preview, cache revision bump. Browser CI required.
+
 FXH CAM v111.1 (TEST BRANCH) — 2026-12-15
 Prepared JPEG shared by preview/save/download/share; awaited IndexedDB saves and preserved captured originals; adaptive camera preview; safer versioned cache; scoped compact UI and expanded checks. Film calibration remains an artistic approximation. Real-device validation is required; do not merge to main yet.
 Based on published v111 main commit d0393d4; preserves the compact release UI and backup branch.
