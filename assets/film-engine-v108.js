@@ -5,15 +5,15 @@
  */
 (function (root) {
   'use strict';
-  const VERSION = '111.0';
+  const VERSION = '111.1';
   const PROFILES = Object.freeze({
     normal:     { toe:0, shoulder:0, r:0,g:0,b:0, sat:0, skin:1 },
     gold:       { toe:0.009, shoulder:0.020, r:0.014,g:0.004,b:-0.012, sat:0.025, skin:0.85 },
-    agfa:       { toe:0.024, shoulder:0.043, r:0.002,g:0.001,b:-0.003, sat:0.005, skin:0.95 },
+    agfa:       { toe:0.030, shoulder:0.045, r:0.006,g:0.003,b:-0.007, sat:-0.018, skin:0.95 },
     phoenix:    { toe:-0.035, shoulder:0.045, r:0.026,g:-0.009,b:-0.008, sat:0.125, skin:0.66 },
     cinestill:  { toe:0.020, shoulder:0.035, r:-0.012,g:0.001,b:0.021, sat:0.025, skin:0.83 },
     trix:       { toe:0.021, shoulder:0.034, r:0,g:0,b:0, sat:0, skin:1 },
-    portra800:  { toe:0.035, shoulder:0.040, r:0.015,g:-0.002,b:-0.012, sat:-0.075, skin:1 },
+    portra800:  { toe:0.038, shoulder:0.043, r:0.015,g:-0.002,b:-0.012, sat:-0.088, skin:1 },
     velvia:     { toe:0.003, shoulder:0.021, r:0.001,g:0.002,b:0.001, sat:0.050, skin:0.80 },
     aerochrome: { toe:-0.011, shoulder:0.041, r:0.005,g:-0.005,b:0.011, sat:0.105, skin:0.60 },
     redscale:   { toe:0.020, shoulder:0.055, r:0.025,g:0.008,b:-0.025, sat:0.070, skin:0.50 },
