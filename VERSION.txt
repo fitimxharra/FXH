@@ -1,3 +1,7 @@
+FXH CAM v111.1 (TEST BRANCH) — 2026-12-15
+Prepared JPEG shared by preview/save/download/share; awaited IndexedDB saves and preserved captured originals; adaptive camera preview; safer versioned cache; scoped compact UI and expanded checks. Film calibration remains an artistic approximation. Real-device validation is required; do not merge to main yet.
+Based on published v111 main commit d0393d4; preserves the compact release UI and backup branch.
+
 FXH CAM v111 — Analog Experience Upgrade
 Base v110: 12 differentiated film profiles, matching live/capture/Lab processing, Lab Share, compact black/gold controls.
 Backup: backup/v110-before-v111-release-20261215
