@@ -4,6 +4,7 @@ on:
     branches:
       - feature/v111-analog-preview-share-20261214
       - release/v111-analog-safe-20261215
+      - feature/v1111-stability-on-release-20261215
   pull_request:
     paths:
       - "assets/app.js"
@@ -11,7 +12,8 @@ on:
       - "assets/fxh-v111-analog-compact.css"
       - "index.html"
       - "sw.js"
-      - "tests/v111.test.cjs"
+      - "tests/**"
+      - ".github/workflows/v111-safety.yml"
 jobs:
   validate:
     runs-on: ubuntu-24.04
@@ -32,6 +34,17 @@ jobs:
       - name: Install Chromium test runtime
         run: |
           npm install --no-save playwright@1.58.0
-          npx playwright install --with-deps chromium
+          npx playwright install --with-deps chromium webkit
       - name: Check compact UI at five viewport sizes
         run: node tests/v111-ui.test.cjs
+      - name: Browser regression (Chromium and WebKit)
+        run: node tests/v111-browser.cjs
+      - name: Upload browser screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: v111-browser-results
+          path: |
+            test-results/*.png
+            /tmp/fxh-v111-*.png
+          if-no-files-found: ignore
