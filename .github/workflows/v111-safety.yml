@@ -10,7 +10,8 @@ on:
       - "assets/fxh-v111-analog-compact.css"
       - "index.html"
       - "sw.js"
-      - "tests/v111.test.cjs"
+      - "tests/**"
+      - ".github/workflows/v111-safety.yml"
 jobs:
   validate:
     runs-on: ubuntu-latest
