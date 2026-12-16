@@ -91,3 +91,19 @@ test('Lab selection and sliders do not reset when the camera film prop changes',
  assert.ok(app.includes('function L(e,t){w(n=>nt(n,{[e]:t}))}'));
  assert.ok(app.includes('},[g,v,x.id,C,p?.filmBaked,p?.filmId,T,E])'));
 });
+
+test('Lab stock selection persists locally and uses unfiltered source for alternative film',()=>{
+ const initial=app.indexOf('const fxh111RawShots=new Map();');
+ const camera=app.indexOf('function Gn({mode:e');
+ const lab=app.indexOf('function tr({mode:e');
+ assert.ok(initial>=0 && initial<camera && camera<lab,'raw photo cache must be shared by Camera and Lab');
+ assert.ok(app.includes('function I(e){S(e);w(V(p,e));}'),'Film changes must not reset Lab via global state');
+ assert.ok(!app.includes('function I(e){S(e),r(e),w(e.settings||{})}'));
+ assert.ok(app.includes('useRaw=!!source&&x.id!==p?.filmId'));
+ assert.ok(app.includes('fxhLabGrade109(f,s,c,t,n,useRaw?null:p,x,C)'));
+ assert.ok(app.includes('fxh111RawShots.set(c.id,fxhRawShot111)'));
+ assert.ok(app.includes('fxhRawShot111=fxhRawCapture111(e,raw,d)'));
+ assert.ok(app.includes('fxhSetLabPreview109(null)},[p?.id,g])'));
+ assert.ok(!app.includes('fxhSetLabPreview109(null);const timer'));
+ assert.ok(app.includes('onClick:()=>{r(x),i(\`camera\`)}'));
+});
