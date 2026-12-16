@@ -87,7 +87,7 @@ test('four compact Lab actions and four film stocks per row share 35mm font',()=
 test('Lab selection and sliders do not reset when the camera film prop changes',()=>{
  assert.ok(app.includes('(0,_.useEffect)(()=>{S(n),w(V(p,n))},[p?.id])'));
  assert.ok(!app.includes('(0,_.useEffect)(()=>{S(n),w(V(p,n))},[n])'));
- assert.ok(app.includes('function I(e){S(e),r(e),w(e.settings||{})}'));
+ assert.ok(app.includes('function I(e){S(e);w(V(p,e));}'));
  assert.ok(app.includes('function L(e,t){w(n=>nt(n,{[e]:t}))}'));
  assert.ok(app.includes('},[g,v,x.id,C,p?.filmBaked,p?.filmId,T,E])'));
 });
