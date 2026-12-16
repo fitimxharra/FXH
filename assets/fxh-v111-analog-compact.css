@@ -412,3 +412,6 @@ html body .app .phone .filmLabV13.fxh112AnalogCompact > .filmLabDrawer .filmLabF
   height:15px!important;
   font-size:9px!important;
 }
+
+/* v111.2 native video for smoother live camera; keep all existing UI/fonts. */
+.cameraV12.cameraV122.analogCameraMode .cameraV12Stage>.fxh111LiveCanvas{display:none!important}

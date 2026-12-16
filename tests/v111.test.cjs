@@ -45,10 +45,10 @@ test('Lab offers four export actions using one export renderer',()=>{
  assert.ok(app.includes('fxh111ExportMatched'));
 });
 test('35MM live preview uses same capture rendering and has video fallback',()=>{
- assert.ok(app.includes('ne.current?.(video,canvas,false)'));
- assert.ok(app.includes('fxh111LiveCanvas'));
- assert.ok(app.includes('canvas.dataset.ready=`false`'));
- assert.ok(app.includes('if(I||L||!F)return'));
+ assert.ok(app.includes('fxhRawCapture111(e,raw,d,true);Si(raw,i,!1)'));
+ assert.ok(!app.includes('className:`fxh111LiveCanvas`'));
+ assert.ok(!app.includes('frame=requestAnimationFrame(tick)'));
+ assert.ok(app.includes('fxhRawShot111=raw.toDataURL(`image/jpeg`,d)'));
  assert.ok(css.includes('data-ready="true"'));
  assert.ok(css.includes('pointer-events:none'));
 });
@@ -60,11 +60,11 @@ test('UI is scoped and old unstable landscape is absent',()=>{
  assert.ok(!app.includes('fxh115EditPhoto'));
 });
 test('cache keys and index references agree',()=>{
- const appFile='/assets/app.js?v=111-release-compact-20261215';
+ const appFile='/assets/app.js?v=111-framefast-20261216';
  const colorFile='/assets/film-engine-v108.js?v=111-release-20261215';
- const uiFile='/assets/fxh-v111-analog-compact.css?v=111-4col-20261216';
+ const uiFile='/assets/fxh-v111-analog-compact.css?v=111-framefast-20261216';
  for(const asset of [appFile,colorFile,uiFile]){assert.ok(html.includes(asset));assert.ok(sw.includes(asset));}
- assert.ok(sw.includes('fxhcam-v111-4col-20261216'));
+ assert.ok(sw.includes('fxhcam-v111-framefast-20261216'));
 });
 
 test('final release UI stays compact with four full-width, unclipped actions',()=>{
@@ -102,8 +102,19 @@ test('Lab stock selection persists locally and uses unfiltered source for altern
  assert.ok(app.includes('useRaw=!!source&&x.id!==p?.filmId'));
  assert.ok(app.includes('fxhLabGrade109(f,s,c,t,n,useRaw?null:p,x,C)'));
  assert.ok(app.includes('fxh111RawShots.set(c.id,fxhRawShot111)'));
- assert.ok(app.includes('fxhRawShot111=fxhRawCapture111(e,raw,d)'));
+ assert.ok(app.includes('fxhRawCapture111(e,raw,d,true);Si(raw,i,!1)'));
  assert.ok(app.includes('fxhSetLabPreview109(null)},[p?.id,g])'));
  assert.ok(!app.includes('fxhSetLabPreview109(null);const timer'));
  assert.ok(app.includes('onClick:()=>{r(x),i(\`camera\`)}'));
+});
+
+test('one immutable frame, fast video preview, and stable grain',()=>{
+ const shot=app.slice(app.indexOf('async function Ti(t)'),app.indexOf('function Ei(e,t,n,r,i)',app.indexOf('async function Ti(t)')));
+ assert.ok(shot.includes('fxhRawCapture111(e,raw,d,true);Si(raw,i,!1)'));
+ assert.ok(shot.includes('fxhRawShot111=raw.toDataURL(`image/jpeg`,d)'));
+ assert.ok(app.includes('let m=e.videoWidth?Math.max(1,Number(Zr)||1):1'));
+ assert.ok(!app.includes('className:`fxh111LiveCanvas`'));
+ assert.ok(!app.includes('previous=now+135'));
+ assert.ok(app.includes('Math.imul(e+1,1664525)'));
+ assert.ok(css.includes('.fxh111LiveCanvas{display:none!important}'));
 });

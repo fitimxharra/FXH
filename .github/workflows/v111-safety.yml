@@ -5,6 +5,7 @@ on:
       - feature/v111-analog-preview-share-20261214
       - release/v111-analog-safe-20261215
       - release/v111-lab-compact-4col-20261216
+      - fix/v111-immutable-frame-fast-preview-20261216
       - fix/v111-film-lab-sticky-selection-20261216
       - fix/v111-lab-selection-state-20261216
   pull_request:
