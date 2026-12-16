@@ -118,3 +118,8 @@ test('one immutable frame, fast video preview, and stable grain',()=>{
  assert.ok(app.includes('Math.imul(e+1,1664525)'));
  assert.ok(css.includes('.fxh111LiveCanvas{display:none!important}'));
 });
+
+test('frozen selfie frame is not mirrored twice',()=>{
+ assert.ok(app.includes('ue===`user`&&!!e.videoWidth&&(a.translate(o,0),a.scale(-1,1))'));
+ assert.ok(app.includes('if(ue===`user`){ctx.translate(w,0);ctx.scale(-1,1)}'));
+});
