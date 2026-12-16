@@ -31,5 +31,36 @@ const { chromium }=require('playwright');
    console.log('PASS UI layout '+width+'x'+height,result.grid);
    await page.close();
   }
+  // Verify that Lab frame does not change even if the live video moves afterwards.
+  const appText=require('node:fs').readFileSync(path.join(__dirname,'..','assets','app.js'),'utf8');
+  const start=appText.indexOf('function fxhRawCapture111(');
+  const end=appText.indexOf('ne.current=Si;',start);
+  assert.ok(start>=0 && end>start,'production raw capture helper must exist');
+  const captureSrc=appText.slice(start,end);
+  const freezePage=await browser.newPage();
+  const unchanged=await freezePage.evaluate(fn=>{
+   const capture=new Function('Zr','ue','return ('+fn+')')(1,'environment');
+   const live=document.createElement('canvas'); live.width=300; live.height=200;
+   Object.defineProperty(live,'videoWidth',{value:300});
+   Object.defineProperty(live,'videoHeight',{value:200});
+   const l=live.getContext('2d');
+   l.fillStyle='#181818'; l.fillRect(0,0,300,200);
+   l.fillStyle='#fa0000'; l.fillRect(25,55,40,60);
+   const snapshot=document.createElement('canvas'); snapshot.width=300; snapshot.height=200;
+   capture(live,snapshot,.92,true);
+   const frozenBefore=snapshot.getContext('2d').getImageData(45,85,1,1).data[0];
+   const savedBefore=snapshot.toDataURL('image/png');
+   l.fillStyle='#181818'; l.fillRect(0,0,300,200);
+   l.fillStyle='#fa0000'; l.fillRect(185,55,40,60);
+   const frozenAfter=snapshot.getContext('2d').getImageData(45,85,1,1).data[0];
+   const savedAfter=snapshot.toDataURL('image/png');
+   const liveAfter=l.getImageData(45,85,1,1).data[0];
+   return {frozenBefore,frozenAfter,liveAfter,identical:savedBefore===savedAfter};
+  },captureSrc);
+  assert.ok(unchanged.frozenBefore>200 && unchanged.frozenAfter>200,'frozen subject changed');
+  assert.ok(unchanged.liveAfter<60,'synthetic live source did not move');
+  assert.ok(unchanged.identical,'frozen bitmap bytes changed after live scene motion');
+  console.log('PASS frozen frame remains identical across film selections even when live scene moves');
+  await freezePage.close();
  }finally{await browser.close();}
 })().catch(err=>{console.error(err);process.exit(1);});
