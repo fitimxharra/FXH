@@ -62,16 +62,24 @@ test('UI is scoped and old unstable landscape is absent',()=>{
 test('cache keys and index references agree',()=>{
  const appFile='/assets/app.js?v=111-release-compact-20261215';
  const colorFile='/assets/film-engine-v108.js?v=111-release-20261215';
- const uiFile='/assets/fxh-v111-analog-compact.css?v=111-compact-final-20261215';
+ const uiFile='/assets/fxh-v111-analog-compact.css?v=111-4col-20261216';
  for(const asset of [appFile,colorFile,uiFile]){assert.ok(html.includes(asset));assert.ok(sw.includes(asset));}
- assert.ok(sw.includes('fxhcam-v111-analog-release-20261215'));
+ assert.ok(sw.includes('fxhcam-v111-4col-20261216'));
 });
 
 test('final release UI stays compact with four full-width, unclipped actions',()=>{
  assert.ok(app.includes('fxh112Actions'));
  assert.ok(app.includes('fxh112AnalogCompact'));
  assert.ok(css.includes('.filmLabV13.fxh112AnalogCompact>.fxh112Actions'));
- assert.ok(css.includes('grid-template-columns:repeat(2,minmax(0,1fr))'));
+ assert.ok(css.includes('grid-template-columns:repeat(4,minmax(0,1fr))'));
  assert.ok(css.includes('fxh112Actions>button:nth-child(4)'));
  assert.ok(app.includes('i(`filmLab`),te.current=!1},0)'));
+});
+
+test('four compact Lab actions and four film stocks per row share 35mm font',()=>{
+ const section=css.slice(css.indexOf('/* FXH CAM v111.1:'));
+ assert.ok(section.includes('grid-template-columns:repeat(4,minmax(0,1fr))'));
+ assert.ok(section.includes('.filmLabDrawer .filmLabFilmGrid'));
+ assert.ok(section.includes('"Barlow Condensed","Oswald",sans-serif'));
+ assert.ok(section.includes('font-style:normal!important'));
 });

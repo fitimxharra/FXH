@@ -26,7 +26,7 @@ const { chromium }=require('playwright');
     assert.ok(b.left>=result.shell.left-3&&b.right<=result.shell.right+3,'button clipped '+width+': '+JSON.stringify(result));
    }
    assert.ok(result.actions.top>=result.dock.bottom-3,'actions overlap dock '+width+': '+JSON.stringify(result));
-   if(width<height)assert.ok(result.buttons[2].top>=result.buttons[0].bottom-3,'portrait rows overlap '+width+': '+JSON.stringify(result));
+   assert.ok(Math.abs(result.buttons[0].top-result.buttons[3].top)<3,'four actions must be on one row '+width+': '+JSON.stringify(result));
    await page.screenshot({path:'/tmp/fxh-v111-'+width+'x'+height+'.png'});
    console.log('PASS UI layout '+width+'x'+height,result.grid);
    await page.close();

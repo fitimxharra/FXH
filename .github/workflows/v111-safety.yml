@@ -4,6 +4,7 @@ on:
     branches:
       - feature/v111-analog-preview-share-20261214
       - release/v111-analog-safe-20261215
+      - release/v111-lab-compact-4col-20261216
   pull_request:
     paths:
       - "assets/app.js"
