@@ -513,3 +513,28 @@ html body .app .phone .filmLabV13.fxh112AnalogCompact .tone112 {
     & > img {background:transparent!important}
   }
 }
+
+/* v120. Keep all controls and hit areas at their existing sizes. */
+html body #root .app .phone .filmLabV13.fxh112AnalogCompact > .fxh112Actions > button {
+  gap:2px!important;
+  padding:2px 1px!important;
+  &::before {content:none!important;display:none!important}
+  &:not(:nth-child(2)) {
+    background:linear-gradient(155deg,#302920,#161410 85%)!important;
+    border-color:#796443!important;color:#f0d6a3!important;
+    box-shadow:inset 0 1px #ffffff10!important
+  }
+  &:nth-child(2) {color:#291b08!important}
+  & > b {color:inherit!important}
+  &:focus-visible {outline:2px solid #ffdf9d!important;outline-offset:-3px}
+}
+html body #root .app > main.phone.phone:not(.analogLandscapeCam) > nav.bottomNav.fxhSevenNav.v201BottomNav.fxh-v105-nav.fxh-v103-nav {
+  & > button:not(.active) {color:#dac6a2!important}
+  & > button.active {color:#ffca55!important}
+}
+html body #root .app > main.phone.phone nav.bottomNav.fxhSevenNav.v201BottomNav > button svg.brass120,
+html body #root .app .phone .filmLabV13 .fxh112Actions > button svg.brass120 {
+  display:block!important;width:22px!important;height:22px!important;
+  flex:none!important;stroke:currentColor!important;fill:none!important;
+  stroke-width:1.8!important;color:inherit!important;pointer-events:none
+}
