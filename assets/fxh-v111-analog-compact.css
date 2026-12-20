@@ -456,6 +456,8 @@ html body .app .phone .filmLabV13.fxh112AnalogCompact .tone112 {
    & > .fxh112Dock, & > .fxh112Actions {
      height:46px!important;min-height:46px!important;grid-template-rows:46px!important
    }
+   & > .fxh112Dock {padding:2px!important;grid-template-rows:40px!important}
+   & > .fxh112Dock > button {height:40px!important}
    & > .filmLabDrawer {
      display:block!important;position:relative!important;inset:auto!important;
      box-sizing:border-box!important;min-height:0!important;
