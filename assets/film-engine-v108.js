@@ -5,10 +5,11 @@
  */
 (function (root) {
   'use strict';
-  const VERSION = '112.0';
+  const VERSION = '114.0';
   const PROFILES = Object.freeze({
     normal:     { toe:0, shoulder:0, r:0,g:0,b:0, sat:0, skin:1 },
     gold:       { toe:0.009, shoulder:0.020, r:0.014,g:0.004,b:-0.012, sat:0.025, skin:0.85 },
+    superia:    { toe:0.006, shoulder:0.023, r:-0.019,g:0.019,b:0.009, sat:0.09, skin:0.92 },
     agfa:       { toe:0.024, shoulder:0.043, r:0.002,g:0.001,b:-0.003, sat:0.005, skin:0.95 },
     phoenix:    { toe:-0.035, shoulder:0.045, r:0.026,g:-0.009,b:-0.008, sat:0.125, skin:0.66 },
     cinestill:  { toe:0.020, shoulder:0.035, r:-0.012,g:0.001,b:0.021, sat:0.025, skin:0.83 },
@@ -71,9 +72,9 @@
 // Contrast, chroma, shadow lift, highlight compression, warm and green offsets.
 const grades={
  normal:[0,1,0,0,0,0], gold:[.08,1.09,4,8,9,2],
- agfa:[-.08,.88,12,13,-3,3], phoenix:[.32,1.19,4,12,5,-3],
- cinestill:[.11,.96,4,8,-5,1], trix:[.29,0,4,5,0,0],
- portra800:[-.12,.89,7,12,5,0],velvia:[.19,1.20,2,6,-1,1],
+ superia:[.10,1.10,3,9,-5,5],agfa:[-.08,.88,12,13,-3,3], phoenix:[.43,1.25,2,10,8,-5],
+ cinestill:[.14,.96,4,8,-9,1], trix:[.29,0,4,5,0,0],
+ portra800:[-.17,.80,11,14,3,0],velvia:[.23,1.26,2,7,-1,1],
  aerochrome:[.16,1.06,3,8,0,-1],redscale:[.09,1.02,6,8,2,0],
  purple:[.06,1.01,4,7,0,0],turquoise:[.09,.99,4,8,0,1]
 };
@@ -98,11 +99,12 @@ function processPixels(data,width,height,tone,settings={}){
    let r=(R-y)*gain+w,g=(G-y)*gain+k,b=(B-y)*gain-w;
    switch(tone){
      case 'gold': r+=5*high;g+=3*high;b-=5*high;break;
+     case 'superia':r-=9*leaf+4*low;g+=9*leaf+4*low-4*skin;b+=6*leaf+4*low;break;
      case 'agfa':g+=6*leaf;b+=7*low;r+=7*smoother(20,100,R-G);break;
-     case 'phoenix':r+=12*mid*(1-skin);b+=10*low-7*high;g-=5*mid*(1-skin);break;
-     case 'cinestill':r-=8*low;g+=6*low;b+=15*low;r+=9*high;b-=6*high;break;
-     case 'portra800':r+=4*mid;g+=3*mid;b+=4*low;break;
-     case 'velvia':g+=12*leaf;b+=14*sky;r-=6*(sky+leaf);break;
+     case 'phoenix':r+=(21*mid+9*smoother(25,110,R-G))*(1-skin);b+=8*low-9*high;g-=8*mid*(1-skin);break;
+     case 'cinestill':r-=13*low;g+=7*low;b+=30*low;r+=9*high;b-=6*high;break;
+     case 'portra800':r+=4*mid;g+=3*mid;b+=6*low+2*mid;r+=(R-y)*.045*skin;b+=(B-y)*.045*skin;break;
+     case 'velvia':g+=19*leaf;b+=23*sky;r-=12*(sky+leaf);g-=5*sky;b-=7*leaf;break;
      case 'aerochrome':r+=leaf*(80+g-r);g-=leaf*(45+g);b-=38*sky;break;
      case 'purple':r+=leaf*(37+g-r);b+=leaf*(55+g-b);g-=leaf*(32+g);break;
      case 'turquoise':{
@@ -127,8 +129,24 @@ function processPixels(data,width,height,tone,settings={}){
 }
 function finish112(data,w,h,tone,amount){
  const grain=Math.min(34,Math.max(0,Number(amount)||0))*.76;
- if(tone==='cinestill'||tone==='phoenix'){
-   const stride=Math.max(1,Math.round(Math.min(w,h)/240)),scale=tone==='cinestill'?.24:.09;
+ if(tone==='cinestill'){
+   // Sample a fixed highlight mask so halation cannot spread on repeated reads.
+   const mask=new Uint8Array(w*h);
+   for(let i=0;i<mask.length;i++)mask[i]=Math.max(0,data[4*i+1]-202);
+   const d=Math.max(1,Math.round(Math.min(w,h)/320));
+   for(let y=0;y<h;y++)for(let x=0;x<w;x++){
+     const i=y*w+x,j=4*i;
+     if(data[j+1]>=215||!data[j+3])continue;
+     let glow=0;
+     for(let radius=d;radius<=d*3;radius+=d){
+       const l=Math.max(0,x-radius),r=Math.min(w-1,x+radius);
+       const u=Math.max(0,y-radius)*w,v=Math.min(h-1,y+radius)*w;
+       glow+=Math.max(mask[u+l],mask[u+x],mask[u+r],mask[y*w+l],mask[y*w+r],mask[v+l],mask[v+x],mask[v+r])*(4-radius/d);
+     }
+     data[j]+=glow*.135*(1-data[j+1]/215);
+   }
+ }else if(tone==='phoenix'){
+   const stride=Math.max(1,Math.round(Math.min(w,h)/240)),scale=.09;
    for(let y=stride;y<h-stride;y++)for(let x=stride;x<w-stride;x++){
      let i=(y*w+x)*4;
      const bright=Math.max(data[i-4*stride+1],data[i+4*stride+1],data[i-w*4*stride+1],data[i+w*4*stride+1]);
