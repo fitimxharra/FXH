@@ -663,3 +663,14 @@ html body #root .app .phone .filmLabV13.fxh112AnalogCompact > .fxh112Dock > butt
     }
   }
 }
+
+/* v126: keep the 35mm image immediately beneath the Film Lab header. */
+@media (orientation:portrait) {
+  html body #root .app .phone .filmLabV13.fxh112AnalogCompact:has(>.fxh112Dock) > .v13Preview > .v13PhotoBox {
+    display:flex!important;
+    flex-direction:row!important;
+    justify-content:center!important;
+    align-items:flex-start!important;
+    & > img {align-self:flex-start!important}
+  }
+}
