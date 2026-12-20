@@ -538,3 +538,51 @@ html body #root .app .phone .filmLabV13 .fxh112Actions > button svg.brass120 {
   flex:none!important;stroke:currentColor!important;fill:none!important;
   stroke-width:1.8!important;color:inherit!important;pointer-events:none
 }
+
+/* v122: reuse the same photographic cards from the 35mm camera in the Lab. */
+html body #root .app .phone .filmLabV13.fxh112AnalogCompact > .fxh112Dock {
+  background:transparent!important;border:0!important;box-shadow:none!important;
+  padding:0!important;gap:5px!important;height:52px!important;min-height:52px!important;
+  grid-template-rows:52px!important;
+}
+html body #root .app .phone .filmLabV13.fxh112AnalogCompact > .fxh112Dock > button.labPhoto122 {
+  --labCardImage:url(/images/film-card-bg.png);
+  position:relative!important;
+  display:flex!important;flex-direction:column!important;align-items:flex-start!important;justify-content:center!important;
+  box-sizing:border-box!important;
+  height:52px!important;min-height:52px!important;max-height:52px!important;
+  padding:4px 8px!important;gap:2px!important;
+  border:1px solid #a5aca973!important;border-radius:10px!important;
+  background-color:#090807!important;
+  background-image:linear-gradient(90deg,#060706df 0%,#06070692 46%,#06070626 100%),var(--labCardImage)!important;
+  background-position:center!important;background-size:cover!important;background-repeat:no-repeat!important;
+  text-align:left!important;
+  box-shadow:inset 0 1px #ffffff28,inset 0 -3px 6px #0007!important;
+  overflow:hidden!important;
+}
+html body #root .app .phone .filmLabV13.fxh112AnalogCompact > .fxh112Dock > button.labPhoto122.frame122 {--labCardImage:url(/images/card-frame.png)}
+html body #root .app .phone .filmLabV13.fxh112AnalogCompact > .fxh112Dock > button.labPhoto122.tone122 {--labCardImage:url(/images/card-controls.png)}
+html body #root .app .phone .filmLabV13.fxh112AnalogCompact > .fxh112Dock > button.labPhoto122.look122 {--labCardImage:url(/images/card-filters.png)}
+html body #root .app .phone .filmLabV13.fxh112AnalogCompact > .fxh112Dock > button.labPhoto122.active {
+  border-color:#ffc653!important;
+  box-shadow:inset 0 0 0 1px #ffc65355,0 0 6px #ffc65335!important
+}
+html body #root .app .phone .filmLabV13.fxh112AnalogCompact > .fxh112Dock > button.labPhoto122 > :is(span,b){
+  display:block!important;vertical-align:middle!important;max-width:100%!important;
+  font-family:Arial,sans-serif!important;font-style:normal!important;
+  text-align:left!important;text-transform:none!important;letter-spacing:0!important;
+  white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;
+  line-height:1.16!important;text-shadow:0 1px 3px #000e!important;
+}
+html body #root .app .phone .filmLabV13.fxh112AnalogCompact > .fxh112Dock > button.labPhoto122 > span {
+  color:#fff!important;font-size:clamp(10px,2.9vw,14px)!important;font-weight:600!important;
+}
+html body #root .app .phone .filmLabV13.fxh112AnalogCompact > .fxh112Dock > button.labPhoto122 > b {
+  color:#ffc247!important;font-size:clamp(10px,3vw,15px)!important;font-weight:700!important;
+}
+html body #root .app .phone .filmLabV13.fxh112AnalogCompact > .fxh112Dock > button.labPhoto122:focus-visible{
+  outline:2px solid #ffe0a0!important;outline-offset:-3px!important
+}
+@media (max-width:350px){
+  html body #root .app .phone .filmLabV13.fxh112AnalogCompact > .fxh112Dock > button.labPhoto122 {padding-inline:4px!important;}
+}
