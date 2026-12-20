@@ -498,3 +498,40 @@ html body .app .phone .filmLabV13.fxh112AnalogCompact .tone112 {
    & :is(.filmStockMood,.filmStockRamp,.filmStockIso,.filmStockTick,.filmStockName){display:none!important}
  }
 }
+
+/* 35mm preview only. The contained photo paints above both decorative layers. */
+@media (orientation:portrait) {
+  html body #root .filmLabV13.fxh112AnalogCompact:has(>.fxh112Dock) > .v13Preview > .v13PhotoBox {
+    isolation:isolate;
+    background:
+      radial-gradient(ellipse at 0% 0%,#805024 0%,transparent 55%),
+      radial-gradient(ellipse at 100% 100%,#57301e 0%,transparent 57%),
+      linear-gradient(135deg,#241a14,#101614 49%,#202321)!important;
+    &::before {
+      content:""!important;
+      position:absolute!important;inset:0 -35%!important;z-index:-2!important;
+      pointer-events:none!important;display:block!important;
+      background:radial-gradient(ellipse 31% 69% at 37% 0%,#ffab4252,transparent),
+                 radial-gradient(ellipse 32% 65% at 65% 100%,#ed72384f,transparent)!important;
+    }
+    &::after {
+      content:""!important;display:block!important;pointer-events:none!important;
+      position:absolute!important;inset:0!important;z-index:-1!important;
+      --holes:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='14' viewBox='0 0 24 14'%3E%3Crect x='6' y='1' width='12' height='11' rx='2.2' fill='%23080504' fill-opacity='.76' stroke='%23ffce89' stroke-opacity='.32'/%3E%3C/svg%3E");
+      background:var(--holes) center top 9px repeat-x,var(--holes) center bottom 9px repeat-x,
+        repeating-linear-gradient(90deg,#ffda9926 0 1px,transparent 1px 8px) center top 29px / 100% 4px no-repeat,
+        repeating-linear-gradient(90deg,#ffda9926 0 1px,transparent 1px 8px) center bottom 29px / 100% 4px no-repeat,
+        repeating-linear-gradient(0deg,#ffffff04 0 1px,transparent 1px 3px)!important;
+    }
+    & > img {background:transparent!important}
+  }
+}
+@media (orientation:portrait) and (prefers-reduced-motion:no-preference) {
+  html body #root .filmLabV13.fxh112AnalogCompact:has(>.fxh112Dock):not(:has(>.filmLabDrawer)) > .v13Preview > .v13PhotoBox::before {
+    animation:labAmber116 12s ease-in-out infinite alternate!important
+  }
+}
+@keyframes labAmber116 {
+  from {transform:translateX(-17%);opacity:.66}
+  to {transform:translateX(17%);opacity:1}
+}
