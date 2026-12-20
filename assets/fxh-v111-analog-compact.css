@@ -435,3 +435,64 @@ html body .app .phone .filmLabV13.fxh112AnalogCompact .tone112 {
  height:clamp(90px,calc(100dvh - 500px - env(safe-area-inset-bottom)),31dvh)!important;
  }
 }
+
+/* Portrait 35 mm. Reserve navigation space and scroll only the active tools. */
+.stockShort115 { display:none }
+@media (orientation:portrait) and (min-height:480px) {
+ html body #root .app .phone .filmLabV13.fxh112AnalogCompact:has(>.fxh112Dock) {
+   display:flex!important;flex-direction:column!important;justify-content:flex-start!important;
+   height:100dvh!important;max-height:100%!important;min-height:0!important;
+   padding-block:4px calc(70px + env(safe-area-inset-bottom,0px))!important;
+   gap:6px!important;overflow:hidden!important;
+   & > * {flex:none!important;margin-block:0!important}
+   & > .analog-page-header {height:clamp(40px,6.6dvh,55px)!important}
+   & > .fxh112LabRibbon {height:19px!important;padding:0 4px!important}
+   & > .v13Preview {
+     flex:1 1 0px!important;min-height:0!important;max-height:none!important;
+     & > .v13PhotoBox, & > .v13PhotoBox > img {
+       height:100%!important;max-height:100%!important;object-fit:contain!important
+     }
+   }
+   & > .fxh112Dock, & > .fxh112Actions {
+     height:46px!important;min-height:46px!important;grid-template-rows:46px!important
+   }
+   & > .filmLabDrawer {
+     display:block!important;position:relative!important;inset:auto!important;
+     box-sizing:border-box!important;min-height:0!important;
+     height:min(35dvh,285px)!important;max-height:none!important;
+     overflow-y:auto!important;overflow-x:hidden!important;overscroll-behavior:contain;
+     padding:0 6px 6px!important;scrollbar-width:thin;scrollbar-color:#bb984f #171814;
+     & .filmLabDrawerHead {
+       position:sticky!important;top:0!important;background:#101410!important;
+       z-index:6!important;min-height:35px!important;margin:0 0 4px!important
+     }
+     & :is(.filmLabFilmGrid,.filmLabFrameGrid,.filmLabAdjustGrid,.v13AdjustGroup) {
+       max-height:none!important;height:auto!important;overflow:visible!important
+     }
+     & .filmLabFilmGrid {
+       grid-template-columns:repeat(4,minmax(0,1fr))!important;
+       grid-auto-rows:68px!important;grid-template-rows:repeat(3,68px)!important;gap:4px!important
+     }
+     & .filmLabFilmGrid > button {height:68px!important;min-height:0!important;padding:2px!important;grid-template-rows:46px 14px!important}
+     & .filmLabFilmGrid .filmLabFilmThumb {height:46px!important;min-height:0!important}
+   }
+ }
+ html body #root .phone.analog .cameraV12.analogCameraMode .stocks115 {
+   flex:none!important;height:auto!important;padding:5px!important;
+   & .sizeSheetHeader {min-height:32px!important;height:auto!important;margin:0 0 4px!important;padding:0 4px!important}
+   & .filmStockList {
+     display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;
+     grid-auto-rows:63px!important;gap:4px!important;max-height:min(25dvh,197px)!important;
+     overflow-y:auto!important;overscroll-behavior:contain;align-content:start!important;margin:0!important;padding:0!important
+   }
+   & .filmStockCard {
+     display:flex!important;flex-direction:column!important;justify-content:center!important;align-items:center!important;
+     padding:1px!important;margin:0!important;gap:2px!important;height:63px!important;min-height:0!important;min-width:0!important;width:100%!important;border-radius:9px!important
+   }
+   & .filmStockCard.active {border-color:#ffc653!important;background:#282315!important}
+   & .filmStockCanister, & .filmStockPhoto {height:40px!important;width:32px!important;min-height:0!important;object-fit:contain!important;flex:none!important}
+   & .filmStockBody {display:block!important;flex:none!important;width:100%!important;text-align:center!important}
+   & .stockShort115 {display:block!important;font-size:11px;line-height:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:700}
+   & :is(.filmStockMood,.filmStockRamp,.filmStockIso,.filmStockTick,.filmStockName){display:none!important}
+ }
+}

@@ -5,7 +5,7 @@
  */
 (function (root) {
   'use strict';
-  const VERSION = '114.0';
+  const VERSION = '115.0';
   const PROFILES = Object.freeze({
     normal:     { toe:0, shoulder:0, r:0,g:0,b:0, sat:0, skin:1 },
     gold:       { toe:0.009, shoulder:0.020, r:0.014,g:0.004,b:-0.012, sat:0.025, skin:0.85 },
@@ -106,13 +106,18 @@ function processPixels(data,width,height,tone,settings={}){
      case 'portra800':r+=4*mid;g+=3*mid;b+=6*low+2*mid;r+=(R-y)*.045*skin;b+=(B-y)*.045*skin;break;
      case 'velvia':g+=19*leaf;b+=23*sky;r-=12*(sky+leaf);g-=5*sky;b-=7*leaf;break;
      case 'aerochrome':r+=leaf*(80+g-r);g-=leaf*(45+g);b-=38*sky;break;
-     case 'purple':r+=leaf*(37+g-r);b+=leaf*(55+g-b);g-=leaf*(32+g);break;
+     case 'purple':{
+       const violet=mid*(1-.85*skin);
+       r+=10*violet;g-=8*violet;b+=19*violet;
+       r+=leaf*(37+g-r);b+=leaf*(55+g-b);g-=leaf*(32+g);break;}
      case 'turquoise':{
+       const cyan=mid*(1-.9*skin);
+       r-=18*cyan;g+=10*cyan;b+=13*cyan;
        const amber=smoother(6,74,R-B)*(1-.96*Math.max(skin,smoother(2,19,R-G)*smoother(-12,6,G-B)));
        r+=86*sky-85*amber-20*leaf;g+=24*amber+9*leaf;b+=76*amber-88*sky+37*leaf;break;
      }
      case 'redscale':{
-       const power=(.85+.12*redBias)*(1-.55*skin);
+       const power=(.72+.10*redBias)*(1-.55*skin);
        r=r*.72+power*(35*mid+9*low);g=g*.74+power*(14*high-10*low);b=b*.62-power*(42*mid+22*high);break;
      }
      case 'trix':r=g=b=.07*(R-G)-.02*(B-G);break;
