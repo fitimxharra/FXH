@@ -586,3 +586,49 @@ html body #root .app .phone .filmLabV13.fxh112AnalogCompact > .fxh112Dock > butt
 @media (max-width:350px){
   html body #root .app .phone .filmLabV13.fxh112AnalogCompact > .fxh112Dock > button.labPhoto122 {padding-inline:4px!important;}
 }
+
+/* v123. In portrait, the editor panel sits on the preview surround.
+   The photograph fits in the unobstructed area; the full backdrop stays fixed. */
+@media (orientation:portrait) and (min-height:480px) {
+  html body #root .app .phone .filmLabV13.fxh112AnalogCompact:has(>.fxh112Dock):has(>.filmLabDrawer) {
+    --fxhDrawer123:min(29dvh,238px,max(92px,calc(100dvh - 340px - env(safe-area-inset-bottom,0px))));
+    display:grid!important;
+    grid-template-columns:minmax(0,1fr)!important;
+    grid-template-rows:clamp(40px,6.6dvh,55px) 19px minmax(0,1fr) var(--fxhDrawer123) 52px 46px!important;
+    gap:6px!important;
+    padding-block:4px calc(70px + env(safe-area-inset-bottom,0px))!important;
+    align-items:stretch!important;
+    & > .analog-page-header {grid-area:1/1!important}
+    & > .fxh112LabRibbon {grid-area:2/1!important}
+    & > .v13Preview {
+      grid-column:1!important;
+      grid-row:3/5!important;
+      height:100%!important;min-height:0!important;max-height:none!important;
+      & > .v13PhotoBox {
+        box-sizing:border-box!important;
+        height:100%!important;min-height:0!important;max-height:none!important;
+        padding:4px 0 calc(var(--fxhDrawer123) + 10px)!important;
+        & > img {height:100%!important;max-height:100%!important;min-height:0!important;object-fit:contain!important}
+      }
+    }
+    & > .filmLabDrawer {
+      grid-area:4/1!important;
+      align-self:stretch!important;
+      justify-self:center!important;
+      width:calc(100% - 14px)!important;
+      height:auto!important;
+      min-height:0!important;
+      max-height:100%!important;
+      margin:0 0 6px!important;
+      z-index:4!important;
+      border-color:#9a7842!important;
+      background:linear-gradient(145deg,rgba(29,25,19,.97),rgba(13,13,11,.94))!important;
+      box-shadow:0 -4px 18px #0006!important;
+      overflow-y:auto!important;overscroll-behavior:contain!important;
+      & .filmLabDrawerHead {background:#1c1812!important}
+    }
+    & > .fxh112Dock {grid-area:5/1!important}
+    & > .fxh112Actions {grid-area:6/1!important}
+    & > .v13Toast {position:absolute!important;z-index:8!important}
+  }
+}
