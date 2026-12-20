@@ -499,14 +499,12 @@ html body .app .phone .filmLabV13.fxh112AnalogCompact .tone112 {
  }
 }
 
-/* v117 — 35mm preview backdrop. The photograph remains uncropped and unchanged.
-   Real camera-desk texture fills the unused preview area, not the saved image. */
+/* v118 — B3 vintage brass and leather backdrop. Only the 35mm portrait preview surround changes. */
 @media (orientation:portrait) {
   html body #root .filmLabV13.fxh112AnalogCompact:has(>.fxh112Dock) > .v13Preview > .v13PhotoBox {
     isolation:isolate;
     background:
-      linear-gradient(180deg,rgba(7,9,9,.12),rgba(7,9,9,.22)),
-      #171817 url("analog-35mm-desk.webp") center center / cover no-repeat!important;
+      #17120f url("fxh-lab-b3-brass-leather.webp") center / cover no-repeat!important;
     &::before, &::after {
       content:none!important;
       display:none!important;
