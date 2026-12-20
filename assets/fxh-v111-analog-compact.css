@@ -629,3 +629,37 @@ html body #root .app .phone .filmLabV13.fxh112AnalogCompact > .fxh112Dock > butt
     & > .v13Toast {position:absolute!important;z-index:8!important}
   }
 }
+
+/* v125. Expose the original darkroom background; frame only the actual image. */
+@media (orientation:portrait) {
+  html body #root .app .phone:has(.filmLabV13.fxh112AnalogCompact > .fxh112Dock) {
+    background-image:url(/assets/lab-home-bg.webp)!important;
+    background-position:center top!important;
+    background-size:cover!important;
+    background-repeat:no-repeat!important;
+  }
+  html body #root .app .phone .filmLabV13.fxh112AnalogCompact:has(>.fxh112Dock) {
+    background:transparent!important;
+    & > .v13Preview {
+      background:transparent!important;
+      border:0!important;border-radius:0!important;box-shadow:none!important;
+      & > .v13PhotoBox {
+        background:transparent!important;
+        border:0!important;border-radius:0!important;box-shadow:none!important;
+        & > img {
+          box-sizing:border-box!important;
+          display:block!important;
+          width:auto!important;height:auto!important;
+          min-width:0!important;min-height:0!important;
+          max-width:100%!important;max-height:100%!important;
+          flex:0 1 auto!important;
+          object-fit:contain!important;
+          background:transparent!important;
+          border:1px solid #a58a55!important;
+          border-radius:4px!important;
+          box-shadow:0 5px 18px #0008!important;
+        }
+      }
+    }
+  }
+}
