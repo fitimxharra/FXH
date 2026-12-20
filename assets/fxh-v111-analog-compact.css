@@ -504,7 +504,7 @@ html body .app .phone .filmLabV13.fxh112AnalogCompact .tone112 {
   html body #root .filmLabV13.fxh112AnalogCompact:has(>.fxh112Dock) > .v13Preview > .v13PhotoBox {
     isolation:isolate;
     background:
-      #17120f url("fxh-lab-b3-brass-leather.webp") center / cover no-repeat!important;
+      #17120f url("fxh-lab-b3-brass-leather.webp?v=119") center / cover no-repeat!important;
     &::before, &::after {
       content:none!important;
       display:none!important;
