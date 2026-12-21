@@ -5,7 +5,7 @@
  */
 (function (root) {
   'use strict';
-  const VERSION = '115.0';
+  const VERSION = '137.0';
   const PROFILES = Object.freeze({
     normal:     { toe:0, shoulder:0, r:0,g:0,b:0, sat:0, skin:1 },
     gold:       { toe:0.009, shoulder:0.020, r:0.014,g:0.004,b:-0.012, sat:0.025, skin:0.85 },
@@ -71,10 +71,10 @@
 // v112. Shared sRGB transforms for camera, viewfinder and Film Lab.
 // Contrast, chroma, shadow lift, highlight compression, warm and green offsets.
 const grades={
- normal:[0,1,0,0,0,0], gold:[.08,1.09,4,8,9,2],
+ normal:[0,1,0,0,0,0], gold:[.08,1.09,4,8,10,3],
  superia:[.10,1.10,3,9,-5,5],agfa:[-.08,.88,12,13,-3,3], phoenix:[.43,1.25,2,10,8,-5],
  cinestill:[.14,.96,4,8,-9,1], trix:[.29,0,4,5,0,0],
- portra800:[-.17,.80,11,14,3,0],velvia:[.23,1.26,2,7,-1,1],
+ portra800:[-.15,.84,10,15,3,0],velvia:[.23,1.26,2,7,-1,1],
  aerochrome:[.16,1.06,3,8,0,-1],redscale:[.09,1.02,6,8,2,0],
  purple:[.06,1.01,4,7,0,0],turquoise:[.09,.99,4,8,0,1]
 };
@@ -83,8 +83,10 @@ function processPixels(data,width,height,tone,settings={}){
  if(!data||data.length<width*height*4)return data;
  const [contrast,sat,toe,roll,warm,green]=grades[tone];
  const lift=clamp(number(settings.fade)/100,-1,1)*32;
+ const shadows=clamp(number(settings.shadowLift),-100,100)*.34;
  const exposure=clamp(number(settings.exposure112),-25,25);
  const redBias=clamp(Math.log2(Math.max(1,number(settings.filmISO,100))/100),-1,1);
+ if(tone==='normal'&&!lift&&!shadows&&!exposure)return data;
  for(let i=0;i<width*height*4;i+=4){
    if(!data[i+3])continue;
    const R=data[i],G=data[i+1],B=data[i+2];
@@ -93,7 +95,7 @@ function processPixels(data,width,height,tone,settings={}){
    const skin=smoother(1,25,R-G)*smoother(-4,18,G-B)*(1-smoother(65,140,R-B));
    const leaf=smoother(0,23,Math.min(G-B,(G-R)*.85+(G-B)*.45))*(1-skin);
    const sky=smoother(2,58,B-R)*smoother(-8,28,B-G);
-   const light=y+contrast*(y-127.5)*mid+(toe+lift)*low-roll*high+exposure*mid;
+   const light=y+contrast*(y-127.5)*mid+(toe+lift+shadows)*low-roll*high+exposure*mid;
    const gain=sat+(1-sat)*skin*.74;
    const w=warm*mid*(1-.62*skin), k=green*mid;
    let r=(R-y)*gain+w,g=(G-y)*gain+k,b=(B-y)*gain-w;
@@ -102,7 +104,7 @@ function processPixels(data,width,height,tone,settings={}){
      case 'superia':r-=9*leaf+4*low;g+=9*leaf+4*low-4*skin;b+=6*leaf+4*low;break;
      case 'agfa':g+=6*leaf;b+=7*low;r+=7*smoother(20,100,R-G);break;
      case 'phoenix':r+=(21*mid+9*smoother(25,110,R-G))*(1-skin);b+=8*low-9*high;g-=8*mid*(1-skin);break;
-     case 'cinestill':r-=13*low;g+=7*low;b+=30*low;r+=9*high;b-=6*high;break;
+     case 'cinestill':r-=14*low;g+=8*low;b+=32*low;r+=9*high;b-=6*high;break;
      case 'portra800':r+=4*mid;g+=3*mid;b+=6*low+2*mid;r+=(R-y)*.045*skin;b+=(B-y)*.045*skin;break;
      case 'velvia':g+=19*leaf;b+=23*sky;r-=12*(sky+leaf);g-=5*sky;b-=7*leaf;break;
      case 'aerochrome':r+=leaf*(80+g-r);g-=leaf*(45+g);b-=38*sky;break;
@@ -123,7 +125,7 @@ function processPixels(data,width,height,tone,settings={}){
      case 'trix':r=g=b=.07*(R-G)-.02*(B-G);break;
    }
    // Compress chroma near the gamut boundary instead of clipping individual channels.
-   if(tone==='normal'&&!lift&&!exposure)continue;const peak=Math.max(r,g,b,0),neg=Math.max(-r,-g,-b,0);
+   const peak=Math.max(r,g,b,0),neg=Math.max(-r,-g,-b,0);
    const ratio=Math.max(peak/Math.max(.01,255-light),neg/Math.max(.01,light));
    const scale=ratio>.84?(1-.16/(1+(ratio-.84)/.16))/ratio:1;
    data[i]=Math.round(clamp(light+r*scale,0,255));
