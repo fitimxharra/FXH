@@ -833,3 +833,15 @@ html body #root .app .phone .filmLabV13.fxh112AnalogCompact > .fxh112Actions.lab
 @media(max-width:350px){
   html body #root .app .phone .filmLabV13.fxh112AnalogCompact > .fxh112Actions.labActions129 > button {padding-inline:3px!important}
 }
+/* v133: three 35mm export actions; film choices appear directly before them. */
+html body #root .app .phone .filmLabV13.fxh112AnalogCompact > .fxh112Actions.labActions129 {
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;
+}
+@media (orientation:portrait) and (min-height:480px) {
+  html body #root .app .phone .filmLabV13.fxh112AnalogCompact:has(>.labThree129):has(>.filmDrawer) > .filmLabDrawer.filmDrawer {
+    order:4!important;
+  }
+  html body #root .app .phone .filmLabV13.fxh112AnalogCompact:has(>.labThree129):has(>.filmDrawer) > .fxh112Actions.labActions129 {
+    order:5!important;
+  }
+}
