@@ -845,3 +845,29 @@ html body #root .app .phone .filmLabV13.fxh112AnalogCompact > .fxh112Actions.lab
     order:5!important;
   }
 }
+/* v134: distinct, photographic action hierarchy in the 35mm Lab. */
+html body #root .app .phone .filmLabV13.fxh112AnalogCompact > .fxh112Actions.labActions129 > button:nth-child(1) {
+  border-color:#827f76!important;
+  background-image:linear-gradient(90deg,#161815f7 0%,#171815a6 49%,#08090818 100%),url("/assets/fxh-lab-actions-v132.webp")!important;
+}
+html body #root .app .phone .filmLabV13.fxh112AnalogCompact > .fxh112Actions.labActions129 > button:nth-child(1) > small {
+  color:#c8c9c2!important;
+}
+html body #root .app .phone .filmLabV13.fxh112AnalogCompact > .fxh112Actions.labActions129 > button:nth-child(2) {
+  border-color:#ffcb64!important;
+  background-image:linear-gradient(90deg,#805019f7 0%,#72450dce 43%,#2c1b0826 100%),url("/assets/fxh-lab-actions-v132.webp")!important;
+  box-shadow:inset 0 0 0 1px #ffd48465,inset 0 1px #fff0bd55!important;
+}
+html body #root .app .phone .filmLabV13.fxh112AnalogCompact > .fxh112Actions.labActions129 > button:nth-child(2) > b {
+  color:#fff5dc!important;font-weight:800!important;
+}
+html body #root .app .phone .filmLabV13.fxh112AnalogCompact > .fxh112Actions.labActions129 > button:nth-child(2) > small {
+  color:#ffe19a!important;
+}
+html body #root .app .phone .filmLabV13.fxh112AnalogCompact > .fxh112Actions.labActions129 > button:nth-child(3) {
+  border-color:#7496a9!important;
+  background-image:linear-gradient(90deg,#14262ff5 0%,#17323ab0 48%,#0c18221a 100%),url("/assets/fxh-lab-actions-v132.webp")!important;
+}
+html body #root .app .phone .filmLabV13.fxh112AnalogCompact > .fxh112Actions.labActions129 > button:nth-child(3) > small {
+  color:#bcdcee!important;
+}
