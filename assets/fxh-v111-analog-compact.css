@@ -968,3 +968,33 @@ html body #root .app .phone .filmLabV13.fxh112AnalogCompact:has(>.labThree129) >
 html body #root .app .phone .filmLabV13.fxh112AnalogCompact:has(>.labThree129) > .filmLabDrawer.adjustDrawer .v13Slider input[type=range] {
   height:32px!important;background-size:100% 4px!important;background-repeat:no-repeat!important;background-position:center!important;
 }
+
+/* v136 — shared Film Lab navigation finish */
+html body #root .app > main.phone.phone:not(.analogLandscapeCam) > nav.bottomNav.fxhSevenNav.v201BottomNav.fxh-v103-nav.fxh-v105-nav {
+  background: #070909 !important;
+  background-image: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+html body #root .app > main.phone.phone:not(.analogLandscapeCam) > nav.bottomNav.fxhSevenNav.v201BottomNav.fxh-v103-nav.fxh-v105-nav > button {
+  background: transparent !important;
+  text-shadow: none !important;
+  box-shadow: none !important;
+  color: #dac6a2 !important;
+}
+html body #root .app > main.phone.phone:not(.analogLandscapeCam) > nav.bottomNav.fxhSevenNav.v201BottomNav.fxh-v103-nav.fxh-v105-nav > button.active {
+  color: #ffca55 !important;
+}
+html body #root .app > main.phone.phone:not(.analogLandscapeCam) > nav.bottomNav.fxhSevenNav.v201BottomNav.fxh-v103-nav.fxh-v105-nav > button > :is(svg, small) {
+  color: inherit !important;
+  text-shadow: none !important;
+  filter: none !important;
+}
+html body #root .app > main.phone.phone:not(.analogLandscapeCam) > nav.bottomNav.fxhSevenNav.v201BottomNav.fxh-v103-nav.fxh-v105-nav > button > svg.brass120 {
+  stroke: currentColor !important;
+  fill: none !important;
+}
+html body #root .app > main.phone.phone:not(.analogLandscapeCam) > nav.bottomNav.fxhSevenNav.v201BottomNav.fxh-v103-nav.fxh-v105-nav > button > small {
+  font-family: Arial, sans-serif !important;
+  font-weight: 700 !important;
+}
